@@ -1,75 +1,91 @@
 {
   "schemaVersion": 1,
-  "date": "2026-11-28",
-  "reference": "哥林多後書4:11-18",
+  "date": "2026-11-29",
+  "reference": "哥林多後書5:1-10",
   "title": "今日經文",
   "verses": [
     {
-      "id": "2CO.4.11",
+      "id": "2CO.5.1",
       "book": "哥林多後書",
-      "chapter": 4,
-      "verse": 11,
-      "reference": "哥林多後書 4:11",
-      "text": "因為我們這活着的人是常為耶穌被交於死地，使耶穌的生在我們這必死的身上顯明出來。"
+      "chapter": 5,
+      "verse": 1,
+      "reference": "哥林多後書 5:1",
+      "text": "我們原知道，我們這地上的帳棚若拆毀了，必得神所造，不是人手所造，在天上永存的房屋。"
     },
     {
-      "id": "2CO.4.12",
+      "id": "2CO.5.2",
       "book": "哥林多後書",
-      "chapter": 4,
-      "verse": 12,
-      "reference": "哥林多後書 4:12",
-      "text": "這樣看來，死是在我們身上發動，生卻在你們身上發動。"
+      "chapter": 5,
+      "verse": 2,
+      "reference": "哥林多後書 5:2",
+      "text": "我們在這帳棚裏歎息，深想得那從天上來的房屋，好像穿上衣服；"
     },
     {
-      "id": "2CO.4.13",
+      "id": "2CO.5.3",
       "book": "哥林多後書",
-      "chapter": 4,
-      "verse": 13,
-      "reference": "哥林多後書 4:13",
-      "text": "但我們既有信心，正如經上記着說：『我因信，所以如此說話。』我們也信，所以也說話。"
+      "chapter": 5,
+      "verse": 3,
+      "reference": "哥林多後書 5:3",
+      "text": "倘若穿上，被遇見的時候就不至於赤身了。"
     },
     {
-      "id": "2CO.4.14",
+      "id": "2CO.5.4",
       "book": "哥林多後書",
-      "chapter": 4,
-      "verse": 14,
-      "reference": "哥林多後書 4:14",
-      "text": "自己知道那叫主耶穌復活的，也必叫我們與耶穌一同復活，並且叫我們與你們一同站在他面前。"
+      "chapter": 5,
+      "verse": 4,
+      "reference": "哥林多後書 5:4",
+      "text": "我們在這帳棚裏歎息勞苦，並非願意脫下這個，乃是願意穿上那個，好叫這必死的被生命吞滅了。"
     },
     {
-      "id": "2CO.4.15",
+      "id": "2CO.5.5",
       "book": "哥林多後書",
-      "chapter": 4,
-      "verse": 15,
-      "reference": "哥林多後書 4:15",
-      "text": "凡事都是為你們，好叫恩惠因人多越發加增，感謝格外顯多，以致榮耀歸與神。"
+      "chapter": 5,
+      "verse": 5,
+      "reference": "哥林多後書 5:5",
+      "text": "為此，培植我們的就是神，他又賜給我們聖靈作憑據〔原文作質〕。"
     },
     {
-      "id": "2CO.4.16",
+      "id": "2CO.5.6",
       "book": "哥林多後書",
-      "chapter": 4,
-      "verse": 16,
-      "reference": "哥林多後書 4:16",
-      "text": "所以，我們不喪膽。外體雖然毀壞，內心卻一天新似一天。"
+      "chapter": 5,
+      "verse": 6,
+      "reference": "哥林多後書 5:6",
+      "text": "所以，我們時常坦然無懼，並且曉得我們住在身內，便與主相離。"
     },
     {
-      "id": "2CO.4.17",
+      "id": "2CO.5.7",
       "book": "哥林多後書",
-      "chapter": 4,
-      "verse": 17,
-      "reference": "哥林多後書 4:17",
-      "text": "我們這至暫至輕的苦楚，要為我們成就極重無比、永遠的榮耀。"
+      "chapter": 5,
+      "verse": 7,
+      "reference": "哥林多後書 5:7",
+      "text": "因我們行事為人是憑着信心，不是憑着眼見。"
     },
     {
-      "id": "2CO.4.18",
+      "id": "2CO.5.8",
       "book": "哥林多後書",
-      "chapter": 4,
-      "verse": 18,
-      "reference": "哥林多後書 4:18",
-      "text": "原來我們不是顧念所見的，乃是顧念所不見的；因為所見的是暫時的，所不見的是永遠的。"
+      "chapter": 5,
+      "verse": 8,
+      "reference": "哥林多後書 5:8",
+      "text": "我們坦然無懼，是更願意離開身體與主同住。"
+    },
+    {
+      "id": "2CO.5.9",
+      "book": "哥林多後書",
+      "chapter": 5,
+      "verse": 9,
+      "reference": "哥林多後書 5:9",
+      "text": "所以，無論是住在身內，離開身外，我們立了志向，要得主的喜悅。"
+    },
+    {
+      "id": "2CO.5.10",
+      "book": "哥林多後書",
+      "chapter": 5,
+      "verse": 10,
+      "reference": "哥林多後書 5:10",
+      "text": "因為我們眾人必要在基督臺前顯露出來，叫各人按着本身所行的，或善或惡受報。"
     }
   ],
-  "planSource": "https://www.youtube.com/watch?v=Pt4r6rQn0O0",
+  "planSource": "https://www.youtube.com/watch?v=fnbI_gmY0MU",
   "translation": "和合本（繁體、公版）",
   "textSource": "https://raw.githubusercontent.com/seven1m/open-bibles/df3d5958933e0e1a62495fe95527b5949bb04a9f/chi-cuv.usfx.xml",
   "licenseSource": "https://github.com/seven1m/open-bibles/blob/master/README.md"
