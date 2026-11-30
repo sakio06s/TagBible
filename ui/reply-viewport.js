@@ -1,0 +1,11 @@
+/* Keep inline reply controls inside iOS's visual viewport, including keyboard pan. */
+(function(){
+'use strict';
+const app=document.querySelector('.app');let anchor=null,frame=0;
+function reset(){cancelAnimationFrame(frame);anchor=null;app.classList.remove('reply-viewport','reply-keyboard');for(const key of ['top','left','width','height'])app.style.removeProperty('--reply-'+key)}
+function fit(){const active=document.activeElement,form=active?.closest?.('.reply-form');if(form&&active.matches('textarea'))anchor=form;if(!form&&active?.matches('input,textarea,select')){reset();return}const v=window.visualViewport,viewport={top:v?.offsetTop||0,left:v?.offsetLeft||0,width:v?.width||window.innerWidth,height:v?.height||window.innerHeight};const keyboard=viewport.height<window.innerHeight-80;
+ if(!anchor?.isConnected||anchor.closest('.hidden')||!form&&!keyboard){reset();return}
+ const width=Math.min(490,viewport.width);app.style.setProperty('--reply-top',viewport.top+'px');app.style.setProperty('--reply-left',(viewport.left+(viewport.width-width)/2)+'px');app.style.setProperty('--reply-width',width+'px');app.style.setProperty('--reply-height',viewport.height+'px');app.classList.add('reply-viewport');app.classList.toggle('reply-keyboard',keyboard);cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{if(!anchor?.isConnected)return;const main=document.querySelector('main'),pane=main.getBoundingClientRect(),box=anchor.getBoundingClientRect(),low=Math.max(viewport.top,pane.top)+6,high=Math.min(viewport.top+viewport.height,pane.bottom)-6;if(box.bottom>high)main.scrollTop+=box.bottom-high;else if(box.top<low)main.scrollTop-=low-box.top})}
+new MutationObserver(()=>{if(anchor&&(!anchor.isConnected||anchor.closest('.hidden')))reset()}).observe(document.querySelector('main'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+document.addEventListener('focusin',fit);document.addEventListener('focusout',()=>requestAnimationFrame(fit));window.visualViewport?.addEventListener('resize',fit);window.visualViewport?.addEventListener('scroll',fit);window.addEventListener('resize',fit);window.addEventListener('tagbible-reply-reset',reset);window.TagBibleReplyViewport={fit,reset};
+})();

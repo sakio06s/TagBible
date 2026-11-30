@@ -1,0 +1,5 @@
+# Replies and mobile feed
+
+User request: fix iPhone keyboard pushing Send out of view; tighten feed text/whitespace spacing by 20%; allow replies to replies in a Threads-like conversation; add 12 avatar presets (18 -> 30).
+
+Implementation: input font minimum 16px prevents Safari focus zoom; VisualViewport-aware app frame and inline composer visibility keep the textarea and Send within the keyboard-visible area, preserving drafts. Feed text sizes and 42px action hit areas stay readable; line height and whitespace shrink 20%. New replies carry immutable parent_reply_id, visibly identify the reply target and appear in their thread; visual nesting caps at two levels. Deleted parents leave child replies with a deleted-parent caption. Existing edit/Amen/delete permissions persist. Thread linkage survives reload, full reply pagination, archive and export. New member-authorized write/page RPCs and additive migration are required; old clients/root replies remain compatible. A threadVersion field prevents new clients treating an unupgraded server as supporting linkage.
