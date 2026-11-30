@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-01",
+  "reference": "哥林多後書6:1-13",
+  "title": "今日經文",
+  "verses": [
+    {
+      "id": "2CO.6.1",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 1,
+      "reference": "哥林多後書 6:1",
+      "text": "我們與神同工的，也勸你們不可徒受他的恩典。"
+    },
+    {
+      "id": "2CO.6.2",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 2,
+      "reference": "哥林多後書 6:2",
+      "text": "因為他說：『在悅納的時候，我應允了你；在拯救的日子，我搭救了你。』看哪！現在正是悅納的時候；現在正是拯救的日子。"
+    },
+    {
+      "id": "2CO.6.3",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 3,
+      "reference": "哥林多後書 6:3",
+      "text": "我們凡事都不叫人有妨礙，免得這職分被人毀謗；"
+    },
+    {
+      "id": "2CO.6.4",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 4,
+      "reference": "哥林多後書 6:4",
+      "text": "反倒在各樣的事上表明自己是神的用人，就如在許多的忍耐、患難、窮乏、困苦、"
+    },
+    {
+      "id": "2CO.6.5",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 5,
+      "reference": "哥林多後書 6:5",
+      "text": "鞭打、監禁、擾亂、勤勞、儆醒、不食、"
+    },
+    {
+      "id": "2CO.6.6",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 6,
+      "reference": "哥林多後書 6:6",
+      "text": "廉潔、知識、恒忍、恩慈、聖靈的感化、無偽的愛心、"
+    },
+    {
+      "id": "2CO.6.7",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 7,
+      "reference": "哥林多後書 6:7",
+      "text": "真實的道理、神的大能；仁義的兵器在左在右；"
+    },
+    {
+      "id": "2CO.6.8",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 8,
+      "reference": "哥林多後書 6:8",
+      "text": "榮耀、羞辱，惡名、美名；似乎是誘惑人的，卻是誠實的；"
+    },
+    {
+      "id": "2CO.6.9",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 9,
+      "reference": "哥林多後書 6:9",
+      "text": "似乎不為人所知，卻是人所共知的；似乎要死，卻是活着的；似乎受責罰，卻是不至喪命的；"
+    },
+    {
+      "id": "2CO.6.10",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 10,
+      "reference": "哥林多後書 6:10",
+      "text": "似乎憂愁，卻是常常快樂的；似乎貧窮，卻是叫許多人富足的；似乎一無所有，卻是樣樣都有的。"
+    },
+    {
+      "id": "2CO.6.11",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 11,
+      "reference": "哥林多後書 6:11",
+      "text": "哥林多人哪，我們向你們，口是張開的，心是寬宏的。"
+    },
+    {
+      "id": "2CO.6.12",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 12,
+      "reference": "哥林多後書 6:12",
+      "text": "你們狹窄，原不在乎我們，是在乎自己的心腸狹窄。"
+    },
+    {
+      "id": "2CO.6.13",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 13,
+      "reference": "哥林多後書 6:13",
+      "text": "你們也要照樣用寬宏的心報答我。我這話正像對自己的孩子說的。"
+    }
+  ],
+  "planSource": "https://www.duranno.tw/livinglife/index.php/daily",
+  "translation": "和合本（繁體、公版）",
+  "textSource": "https://raw.githubusercontent.com/seven1m/open-bibles/df3d5958933e0e1a62495fe95527b5949bb04a9f/chi-cuv.usfx.xml",
+  "licenseSource": "https://github.com/seven1m/open-bibles/blob/master/README.md"
+}
