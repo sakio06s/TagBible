@@ -55,3 +55,17 @@ For reproducible parser tests, use `--date YYYY-MM-DD`, `--source-file source.ht
 只取得進度範圍，經文仍取既有公版和合本；資料的 planSource 記錄實際影片網址，閱讀頁提供相符的來源連結。官網恢復時仍優先官網；同日已發布經文若相同，保留原始來源紀錄，若內容不同則拒絕覆寫。同日多支影片進度互相衝突也拒絕發布。兩個進度來源皆失敗、沒有今日影片或 Bible 原文下載／驗證失敗時，保留最後成功資料。
 
 離線測試可搭配 `--youtube-feed-file feed.xml`。Actions → Update daily scripture 的 `verify_only` 選項只在暫存目錄驗證來源，不寫入 data/、不 commit/push；正式發布仍限 main。影片實際格式與 Actions 端讀取結果必須在上線前另行核對。
+
+## v0.17.1：排程／部署延遲時的即時恢復
+
+2026-12-01 台北時間的故障：來源已是 12/1，但 GitHub 在前次 11/30 11:46 UTC 後超過十小時沒有排程執行；main 與正式站仍是 11/30。原匯入器直接執行可正常產生 12/1，故障在定時發布鏈而非來源解析或手機快取。手動 workflow_dispatch 後正式靜態資料恢復。
+
+讀取順序改為：當日靜態 JSON → main 的已驗證資料 API → `/api/daily-live?date=YYYY-MM-DD` → 最近可用靜態資料。最後一個 live endpoint 不依賴 GitHub Actions 啟動或新部署，先檢查已發布的當日不可變紀錄，再使用現有日期／範圍驗證器讀官網，失敗才查指定 YouTube 頻道。只有台北今天可即時解析；舊日期不能套用今天的進度。經文使用打包的相同公版 CUV，無須每次下載整本聖經、無金鑰或付費服務設定。
+
+成功回應以 `X-TagBible-Source: published|official|youtube` 診斷，最多共用快取 300 秒、且不跨台北午夜；失敗 `no-store`。固定來源、1 MiB 每次下載上限、5 秒來源逾時。App 當日檔案仍缺時於可見畫面 30 秒、2 分鐘、之後最多每 5 分鐘重試；已有當日正式快照後停止。手動歷史閱讀與寫作安全閘仍保留。提示不再把讀取失敗斷言成來源「尚未更新」。
+
+- [正式站資料](https://tagbible.vercel.app/data/latest.json)
+- [即時恢復／健康檢查](https://tagbible.vercel.app/api/daily-live)（200 且 date 必須是台北今天）
+- [排程與手動恢復](https://github.com/sakio06s/TagBible/actions/workflows/daily-scripture.yml)
+
+排程繼續負責所有人的永久每日檔案；live 是當天可用性的第二條路徑，並非伺服器永久寫入。若 GitHub 長期停止排程，須恢復排程並補入經過驗證的歷史日期，不能猜測漏掉哪天讀什麼。瀏覽器取得的經文仍依既有機制保存在本機／筆記快照。兩個來源、網路或 Vercel 同時故障仍可能無法載入，任何服務都無法保證永不失效；這次移除的是「一次排程漏跑就整天不能讀」的單點依賴。
