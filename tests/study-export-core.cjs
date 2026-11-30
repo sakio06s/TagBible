@@ -14,5 +14,6 @@ const mixed={userId:'me',readings:{m:{date:'2026-11-01',reference:'約翰福音3
 const psalm=E.collectPersonal(mixed,{search:'book',book:'詩篇',content:'notes'});assert.equal(psalm.length,1);assert.equal(psalm[0].reference,'詩篇 1:1–2');assert(!psalm[0].notes.some(n=>n.text==='只屬於約翰的筆記'));
 assert.equal(E.formatReference('約翰福音3:16-4:6,8'),'約翰福音 3:16–4:6、8');assert.equal(E.referenceParts('約翰福音3:16-4:6,8').parts[1].chapter,4);
 assert.equal(E.formatReference('約翰福音3:16;詩篇1:1-2'),'約翰福音 3:16；詩篇 1:1–2');
+const threadedDoc=E.buildDocument(E.collectGroup([{...posts[0],replies:[{id:'nested',name:'子回覆者',createdAt:'2026-11-01T00:00:00Z',text:'串文內容',parentReplyId:'parent',replyToName:'同伴'}]}],{...options,content:'group'}),{...options,content:'group'});assert(threadedDoc.paragraphs.some(p=>p.runs.some(r=>r.text.includes('回覆 @同伴'))));
 assert.equal(E.collectGroup([{id:'x',createdAt:'2026-11-01T00:00:00Z',reference:'詩篇1:1',reading:state.readings.a,verse:1,text:'分享',replies:[]}],{search:'book',book:'約翰福音',content:'group'})[0].reference,'約翰福音 3:16');
 console.log('PASS export selection: dates/book/ownership/partial+full marks/references/chronological notes/group parent dates+replies');

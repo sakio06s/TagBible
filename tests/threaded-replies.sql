@@ -1,0 +1,34 @@
+begin;
+insert into public.eyebible_groups(id,name,owner_id) values('10000000-0000-0000-0000-000000000001','Thread group','00000000-0000-0000-0000-000000000001'),('10000000-0000-0000-0000-000000000002','Other group','00000000-0000-0000-0000-000000000003');
+insert into public.eyebible_members(user_id,group_id,name) values('00000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','Alice'),('00000000-0000-0000-0000-000000000002','10000000-0000-0000-0000-000000000001','Bob'),('00000000-0000-0000-0000-000000000003','10000000-0000-0000-0000-000000000002','Other');
+insert into public.eyebible_posts(id,group_id,author_id,author,text) values('20000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000001','{}','post'),('20000000-0000-0000-0000-000000000002','10000000-0000-0000-0000-000000000002','00000000-0000-0000-0000-000000000003','{}','other post');
+insert into public.eyebible_replies(id,post_id,author_id,author,text,created_at) values('30000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000002','{"name":"Bob"}','root reply','2026-11-01'),('30000000-0000-0000-0000-000000000002','20000000-0000-0000-0000-000000000002','00000000-0000-0000-0000-000000000003','{}','foreign reply','2026-11-01');
+set local role authenticated;
+set local request.jwt.claim.sub='00000000-0000-0000-0000-000000000001';
+do $$declare d jsonb:='{"group_id":"10000000-0000-0000-0000-000000000001","post_id":"20000000-0000-0000-0000-000000000001","parent_reply_id":"30000000-0000-0000-0000-000000000001","id":"30000000-0000-0000-0000-000000000003","text":"child reply"}';r jsonb;begin
+ perform public.group_reply(d);perform public.group_reply(d);
+ begin perform public.group_reply(d||'{"id":"30000000-0000-0000-0000-000000000004","parent_reply_id":"30000000-0000-0000-0000-000000000002"}');raise exception 'cross-group parent accepted';exception when insufficient_privilege then null;end;
+ r:=public.group_feed();if (r->'posts'->0->>'threadVersion')<>'1' or (r->'posts'->0->'replies'->1->>'parentReplyId')<>'30000000-0000-0000-0000-000000000001' then raise exception 'parent linkage absent from feed';end if;
+ r:=public.group_reply_page('20000000-0000-0000-0000-000000000001',null,null);if (r->'replies'->1->>'replyToName')<>'Bob' then raise exception 'target identity missing';end if;
+ perform public.group_action('delete','{"group_id":"10000000-0000-0000-0000-000000000001","post_id":"20000000-0000-0000-0000-000000000001","reply_id":"30000000-0000-0000-0000-000000000001"}');
+ perform public.group_reply(d);
+ begin perform public.group_reply(d||'{"id":"30000000-0000-0000-0000-000000000004"}');raise exception 'deleted parent accepted';exception when insufficient_privilege then null;end;
+ r:=public.group_reply_page('20000000-0000-0000-0000-000000000001',null,null);if jsonb_array_length(r->'replies')<>1 or (r->'replies'->0->>'parentDeleted')<>'true' then raise exception 'child lost after parent deletion';end if;
+end$$;
+set local request.jwt.claim.sub='00000000-0000-0000-0000-000000000003';
+do $$begin begin perform public.group_reply('{"group_id":"10000000-0000-0000-0000-000000000001","post_id":"20000000-0000-0000-0000-000000000001","parent_reply_id":"30000000-0000-0000-0000-000000000003","id":"30000000-0000-0000-0000-000000000004","text":"outsider"}');raise exception 'outsider accepted';exception when insufficient_privilege then null;end;begin perform public.group_reply_page('20000000-0000-0000-0000-000000000001',null,null);raise exception 'cross-group read accepted';exception when insufficient_privilege then null;end;end$$;
+set local request.jwt.claim.sub='00000000-0000-0000-0000-000000000002';
+do $$begin begin perform public.group_reply('{"group_id":"10000000-0000-0000-0000-000000000001","post_id":"20000000-0000-0000-0000-000000000001","parent_reply_id":"30000000-0000-0000-0000-000000000001","id":"30000000-0000-0000-0000-000000000003","text":"steal id"}');raise exception 'another actor reused reply id';exception when insufficient_privilege then null;end;end$$;
+reset role;
+insert into public.eyebible_replies(id,post_id,author_id,author,text,created_at) select ('40000000-0000-0000-0000-'||lpad(n::text,12,'0'))::uuid,'20000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000002','{}','page reply '||n,'2026-11-02'::timestamptz+n*interval '1 second' from generate_series(1,105)n;
+set local role authenticated;
+set local request.jwt.claim.sub='00000000-0000-0000-0000-000000000001';
+do $$declare first jsonb;second jsonb;last jsonb;begin
+ first:=public.group_reply_page('20000000-0000-0000-0000-000000000001',null,null);if jsonb_array_length(first->'replies')<>100 or (first->>'more')<>'true' then raise exception 'first reply page incorrect';end if;
+ last:=first->'replies'->99;second:=public.group_reply_page('20000000-0000-0000-0000-000000000001',(last->>'createdAt')::timestamptz,(last->>'id')::uuid);if jsonb_array_length(second->'replies')<>6 or second->'replies'->5->>'parentReplyId'<>'30000000-0000-0000-0000-000000000001' then raise exception 'thread linkage missing after page 100';end if;
+end$$;
+set local role anon;
+do $$begin begin perform public.group_reply_page('20000000-0000-0000-0000-000000000001',null,null);raise exception 'anonymous page read';exception when insufficient_privilege then null;end;end$$;
+reset role;
+do $$begin if (select count(*) from public.eyebible_replies where id='30000000-0000-0000-0000-000000000003')<>1 then raise exception 'duplicate retry';end if;begin update public.eyebible_replies set parent_reply_id=null where id='30000000-0000-0000-0000-000000000003';raise exception 'parent was mutable';exception when check_violation then null;end;end$$;
+rollback;

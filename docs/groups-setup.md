@@ -95,3 +95,16 @@ Email方式已取消。請依[站內回報設定](feedback-setup.md)執行一次
 已執行過修改功能 SQL 的專案，也請重新執行最新版 `cloud/upgrade-text-editing.sql`。編輯器會先確認雲端支援第 2 版同步選項，未升級前保留草稿並提示更新，避免舊雲端忽略取消勾選。
 
 「修改」位於留言的操作列，編輯視窗可刪除原留言。同步個人筆記使用勾選：已連結的副本由同一勾選控制；取消勾選僅修改公開留言，筆記保留原文。之後重新勾選時，使用開啟編輯器時的各份原文檢查版本，若其他裝置期間更改內容，會拒絕覆蓋並保留草稿。
+
+## v0.17.0 回覆串
+
+在已完成小組設定的專案執行 [upgrade-threaded-replies.sql](../cloud/upgrade-threaded-replies.sql)，新增回覆對象欄位、權限檢查及分頁 RPC。可重複執行，不刪除原留言／回覆；原本回覆維持第一層。原有修改及管理者功能無須重設。
+
+- [取得完整 SQL](https://raw.githubusercontent.com/sakio06s/TagBible/main/cloud/upgrade-threaded-replies.sql)
+- [開啟此專案 SQL 編輯器](https://supabase.com/dashboard/project/mddbzoagloktnwoszuvj/sql/new)
+
+複製完整檔案，貼入編輯器執行，再重新整理網站。雲端回傳支援版本後，回覆旁才會出現「回覆」動作；尚未執行前保留原本留言回覆功能。
+
+回覆顯示對象姓名，子回覆接在對象下方，縮排最多兩層避免手機文字過窄。原回覆刪除後，後續討論保留並顯示對象已刪除。回覆串在足跡與匯出亦保留對象資訊。只有同組成員能回覆同篇仍存在的回覆；新增串文不放寬既有修改／刪除權限。
+
+本機已驗證資料庫升級及瀏覽器流程；發布程式不代表正式 Supabase 已執行此 SQL。
