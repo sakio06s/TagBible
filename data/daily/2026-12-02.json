@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "reference": "哥林多後書6:14-7:1",
+  "title": "今日經文",
+  "verses": [
+    {
+      "id": "2CO.6.14",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 14,
+      "reference": "哥林多後書 6:14",
+      "text": "你們和不信的原不相配，不要同負一軛。義和不義有甚麼相交呢？光明和黑暗有甚麼相通呢？"
+    },
+    {
+      "id": "2CO.6.15",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 15,
+      "reference": "哥林多後書 6:15",
+      "text": "基督和彼列〔彼列就是撒但的別名〕有甚麼相和呢？信主的和不信主的有甚麼相干呢？"
+    },
+    {
+      "id": "2CO.6.16",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 16,
+      "reference": "哥林多後書 6:16",
+      "text": "神的殿和偶像有甚麼相同呢？因為我們是永生神的殿，就如神曾說：我要在他們中間居住，在他們中間來往；我要作他們的神；他們要作我的子民。"
+    },
+    {
+      "id": "2CO.6.17",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 17,
+      "reference": "哥林多後書 6:17",
+      "text": "又說：你們務要從他們中間出來，與他們分別；不要沾不潔淨的物，我就收納你們。"
+    },
+    {
+      "id": "2CO.6.18",
+      "book": "哥林多後書",
+      "chapter": 6,
+      "verse": 18,
+      "reference": "哥林多後書 6:18",
+      "text": "我要作你們的父；你們要作我的兒女。這是全能的主說的。"
+    },
+    {
+      "id": "2CO.7.1",
+      "book": "哥林多後書",
+      "chapter": 7,
+      "verse": 1,
+      "reference": "哥林多後書 7:1",
+      "text": "親愛的弟兄啊，我們既有這等應許，就當潔淨自己，除去身體、靈魂一切的污穢，敬畏神，得以成聖。"
+    }
+  ],
+  "planSource": "https://www.duranno.tw/livinglife/index.php/daily",
+  "translation": "和合本（繁體、公版）",
+  "textSource": "https://raw.githubusercontent.com/seven1m/open-bibles/df3d5958933e0e1a62495fe95527b5949bb04a9f/chi-cuv.usfx.xml",
+  "licenseSource": "https://github.com/seven1m/open-bibles/blob/master/README.md"
+}
