@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "reference": "哥林多後書8:1-8",
+  "title": "今日經文",
+  "verses": [
+    {
+      "id": "2CO.8.1",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 1,
+      "reference": "哥林多後書 8:1",
+      "text": "弟兄們，我把神賜給馬其頓眾教會的恩告訴你們，"
+    },
+    {
+      "id": "2CO.8.2",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 2,
+      "reference": "哥林多後書 8:2",
+      "text": "就是他們在患難中受大試煉的時候，仍有滿足的快樂，在極窮之間還格外顯出他們樂捐的厚恩。"
+    },
+    {
+      "id": "2CO.8.3",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 3,
+      "reference": "哥林多後書 8:3",
+      "text": "我可以證明，他們是按着力量，而且也過了力量，自己甘心樂意的捐助，"
+    },
+    {
+      "id": "2CO.8.4",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 4,
+      "reference": "哥林多後書 8:4",
+      "text": "再三的求我們，准他們在這供給聖徒的恩情上有分；"
+    },
+    {
+      "id": "2CO.8.5",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 5,
+      "reference": "哥林多後書 8:5",
+      "text": "並且他們所作的，不但照我們所想望的，更照神的旨意先把自己獻給主，又歸附了我們。"
+    },
+    {
+      "id": "2CO.8.6",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 6,
+      "reference": "哥林多後書 8:6",
+      "text": "因此我勸提多，既然在你們中間開辦這慈惠的事，就當辦成了。"
+    },
+    {
+      "id": "2CO.8.7",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 7,
+      "reference": "哥林多後書 8:7",
+      "text": "你們既然在信心、口才、知識、熱心，和待我們的愛心上，都格外顯出滿足來，就當在這慈惠的事上也格外顯出滿足來。"
+    },
+    {
+      "id": "2CO.8.8",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 8,
+      "reference": "哥林多後書 8:8",
+      "text": "我說這話，不是吩咐你們，乃是藉着別人的熱心試驗你們愛心的實在。"
+    }
+  ],
+  "planSource": "https://www.duranno.tw/livinglife/index.php/daily",
+  "translation": "和合本（繁體、公版）",
+  "textSource": "https://raw.githubusercontent.com/seven1m/open-bibles/df3d5958933e0e1a62495fe95527b5949bb04a9f/chi-cuv.usfx.xml",
+  "licenseSource": "https://github.com/seven1m/open-bibles/blob/master/README.md"
+}
