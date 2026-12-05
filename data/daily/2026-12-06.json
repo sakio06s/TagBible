@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-06",
+  "reference": "哥林多後書8:16-24",
+  "title": "今日經文",
+  "verses": [
+    {
+      "id": "2CO.8.16",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 16,
+      "reference": "哥林多後書 8:16",
+      "text": "多謝神，感動提多的心，叫他待你們殷勤，像我一樣。"
+    },
+    {
+      "id": "2CO.8.17",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 17,
+      "reference": "哥林多後書 8:17",
+      "text": "他固然是聽了我的勸，但自己更是熱心，情願往你們那裏去。"
+    },
+    {
+      "id": "2CO.8.18",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 18,
+      "reference": "哥林多後書 8:18",
+      "text": "我們還打發一位兄弟和他同去，這人在福音上得了眾教會的稱讚。"
+    },
+    {
+      "id": "2CO.8.19",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 19,
+      "reference": "哥林多後書 8:19",
+      "text": "不但這樣，他也被眾教會挑選，和我們同行，把所託與我們的這捐貲送到了，可以榮耀主，又表明我們樂意的心。"
+    },
+    {
+      "id": "2CO.8.20",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 20,
+      "reference": "哥林多後書 8:20",
+      "text": "這就免得有人因我們收的捐銀很多，就挑我們的不是。"
+    },
+    {
+      "id": "2CO.8.21",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 21,
+      "reference": "哥林多後書 8:21",
+      "text": "我們留心行光明的事，不但在主面前，就在人面前也是這樣。"
+    },
+    {
+      "id": "2CO.8.22",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 22,
+      "reference": "哥林多後書 8:22",
+      "text": "我們又打發一位兄弟同去；這人的熱心，我們在許多事上屢次試驗過。現在他因為深信你們，就更加熱心了。"
+    },
+    {
+      "id": "2CO.8.23",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 23,
+      "reference": "哥林多後書 8:23",
+      "text": "論到提多，他是我的同伴，一同為你們勞碌的。論到那兩位兄弟，他們是眾教會的使者，是基督的榮耀。"
+    },
+    {
+      "id": "2CO.8.24",
+      "book": "哥林多後書",
+      "chapter": 8,
+      "verse": 24,
+      "reference": "哥林多後書 8:24",
+      "text": "所以，你們務要在眾教會面前顯明你們愛心的憑據，並我所誇獎你們的憑據。"
+    }
+  ],
+  "planSource": "https://www.duranno.tw/livinglife/index.php/daily",
+  "translation": "和合本（繁體、公版）",
+  "textSource": "https://raw.githubusercontent.com/seven1m/open-bibles/df3d5958933e0e1a62495fe95527b5949bb04a9f/chi-cuv.usfx.xml",
+  "licenseSource": "https://github.com/seven1m/open-bibles/blob/master/README.md"
+}
