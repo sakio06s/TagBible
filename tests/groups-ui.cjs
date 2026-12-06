@@ -1,5 +1,5 @@
 const {chromium,webkit}=require('playwright'),assert=require('node:assert/strict'),fs=require('fs'),http=require('http'),path=require('path');
-const root=path.join(__dirname,'..'),fixture=JSON.parse(fs.readFileSync(path.join(root,'data/latest.json'))),A='00000000-0000-0000-0000-000000000001',B='00000000-0000-0000-0000-000000000002';
+const root=path.join(__dirname,'..'),fixture={...JSON.parse(fs.readFileSync(path.join(root,'data/latest.json'))),date:'2026-11-19'},A='00000000-0000-0000-0000-000000000001',B='00000000-0000-0000-0000-000000000002';
 let group=null,members=[],posts=[],archivePosts=[],seen=new Set(),offline=false,hold=null,dropPost=false;
 const server=http.createServer(async(q,r)=>{const u=new URL(q.url,'http://localhost');r.setHeader('Content-Type','application/json');
  if(u.pathname==='/mock'){let body='';for await(const c of q)body+=c;let {name,data,user}=JSON.parse(body);if(name==='group_capabilities')return r.end(JSON.stringify({can_create_group:user===A}));const wall=name==='group_feed',pageSize=wall?10:20;if(wall)data={p_mode:'recent',p_before:data.p_cursor?.time,p_before_id:data.p_cursor?.id};if(hold){const h=hold;hold=null;h.started();await h.promise}if(offline){r.destroy();return}let out;
