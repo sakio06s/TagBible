@@ -110,3 +110,7 @@ docker rm -f eyebible-cloud-test
 ```
 
 資料庫測試會重建測試容器的 public schema。正式專案只執行 `cloud/schema.sql`。
+
+## v0.18.0：LINE 登入與綁定
+
+正式站增加 LINE 登入，Google 保留。完整設定、既有帳號綁定及真實裝置驗收見 [LINE 登入](line-login.md)。LINE 不提供 Email 時仍使用同一套 auth.uid 權限；既有使用者先用 Google 登入再綁定，不會按姓名合併帳號。新增入口不代表後台 manual linking 已開啟或真實 LINE 授權已驗證。
