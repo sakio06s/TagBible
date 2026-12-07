@@ -20,19 +20,19 @@ do $$declare u uuid:=auth.uid();g uuid:='10000000-0000-0000-0000-000000000002';r
  if not exists(select 1 from tagbible_ach.personal_awards where user_id=u and achievement_id='highlight_first') then raise exception 'highlight first missing';end if;
  perform tagbible_ach.sync_personal(u,rec);
  if not exists(select 1 from tagbible_ach.personal_awards where user_id=u and achievement_id='highlight_first') then raise exception 'ordinary deletion revoked permanent badge';end if;
- -- Last week's Saturday remains open through Monday, finalizes Tuesday.
+ -- Closed weeks exclude late receipt times, even if the scripture date is eligible.
  insert into tagbible_ach.targets values(g,'2026-11-29',1);
- insert into tagbible_ach.contributions(group_id,user_id,day) values(g,u,'2026-12-03'),(g,u,'2026-12-04'),(g,u,'2026-12-05');
+ insert into tagbible_ach.contributions(group_id,user_id,day,credited_at) values
+ (g,u,'2026-12-03','2026-12-05T23:59:59.999+08'),
+ (g,u,'2026-12-04','2026-12-05T23:59:59.999+08'),
+ (g,u,'2026-12-05','2026-12-06T00:00:00+08');
  perform tagbible_ach.recompute_group(g);
- if not exists(select 1 from tagbible_ach.weeks where group_id=g and week='2026-11-29' and achieved_at is not null and finalized_at is null) then raise exception 'Monday grace wrong';end if;
- if exists(select 1 from tagbible_ach.participation where user_id=u) then raise exception 'provisional participation became permanent';end if;
- select count(*) into before_notices from tagbible_ach.events where event_key='week:'||g||':2026-11-29';
- update tagbible_ach.contributions set active=false where group_id=g and day='2026-12-05';perform tagbible_ach.recompute_group(g);
- if exists(select 1 from tagbible_ach.weeks where group_id=g and week='2026-11-29' and achieved_at is not null) then raise exception 'provisional canceled target stayed achieved';end if;
- update tagbible_ach.contributions set active=true where group_id=g and day='2026-12-05';perform tagbible_ach.recompute_group(g);
- if (select count(*) from tagbible_ach.events where event_key='week:'||g||':2026-11-29')<>before_notices then raise exception 'weekly popup replayed';end if;
- perform set_config('test.ach_day','2026-12-08',true);perform tagbible_ach.recompute_group(g);
- if not exists(select 1 from tagbible_ach.participation where user_id=u and week='2026-11-29') then raise exception 'Tuesday participation not finalized';end if;
+ if not exists(select 1 from tagbible_ach.weeks where group_id=g and week='2026-11-29' and completed=2 and achieved_at is null and finalized_at='2026-12-06T00:00:00+08') then raise exception 'strict midnight deadline wrong';end if;
+ if exists(select 1 from tagbible_ach.participation where user_id=u) then raise exception 'late checkin created participation';end if;
+ if (select count(*) from tagbible_ach.contributions where group_id=g and active)<>3 then raise exception 'late checkin lost cumulative history';end if;
+ update tagbible_ach.contributions set credited_at='2026-12-05T23:59:59+08' where group_id=g and day='2026-12-05';
+ perform tagbible_ach.recompute_group(g);
+ if not exists(select 1 from tagbible_ach.weeks where group_id=g and week='2026-11-29' and completed=2 and achieved_at is null) then raise exception 'finalized week changed';end if;
  -- Backdating a changed target must not mutate the week's frozen goal.
  perform public.achievement_action('target','{"participants":10}');
  if (select target from tagbible_ach.weeks where group_id=g and week='2026-12-06')<>3 then raise exception 'changed existing target';end if;

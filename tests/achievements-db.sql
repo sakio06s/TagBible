@@ -50,7 +50,7 @@ reset role;
 -- Formal weekly settlement, >100%, cancellation before settlement and contribution retention.
 do $$declare g uuid:='10000000-0000-0000-0000-000000000001';u uuid:='00000000-0000-0000-0000-000000000002';w date:=tagbible_ach.week(tagbible_ach.today())-14;begin
  insert into tagbible_ach.targets values(g,w,1) on conflict do nothing;
- insert into tagbible_ach.contributions(group_id,user_id,day) select g,u,w+i from generate_series(0,6)i on conflict do nothing;
+ insert into tagbible_ach.contributions(group_id,user_id,day,credited_at) select g,u,w+i,((w+i)::timestamp at time zone 'Asia/Taipei') from generate_series(0,6)i on conflict do nothing;
  perform tagbible_ach.recompute_group(g);
  if not exists(select 1 from tagbible_ach.weeks where group_id=g and week=w and completed=7 and target=3 and finalized_at is not null and achieved_at is not null) then raise exception 'final settlement/over-target wrong';end if;
  if not exists(select 1 from tagbible_ach.participation where user_id=u and week=w) then raise exception 'participant absent';end if;
