@@ -7,3 +7,7 @@ Compatibility is keyed by the original stored emoji string, never by an array po
 Original cloud payloads and author snapshots continue storing their existing avatar key. No migration, bulk profile update or avatar reselection is required. Shared rendering handles selectors, header, profile, local/shared posts and replies, checkins, member roster, achievement collections and popup previews.
 
 The single browser-cached atlas is selected with explicit SVG viewport coordinates. Runtime layout uses the existing avatar sizes; source art is centered and transparent in both themes. Generated originals remain in the workspace generated_images directory.
+
+## Additional set (v0.20.3)
+
+`extra-v1.png` contains twelve additional transparent illustrations in a separate atlas: deer, squirrel, hedgehog, dove, lamb, otter, mountains, crescent moon, open Bible, olive branch, strawberry and ringed planet. The existing original atlas and all first-30 mappings are unchanged. New entries are appended with unique stable keys; the shared renderer chooses the atlas and exact bounds from each entry. No schema migration or changes to previously saved choices are involved.
