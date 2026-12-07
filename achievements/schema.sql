@@ -1,0 +1,249 @@
+-- TagBible achievements. Additive, transactional and safe to re-run.
+-- Requires existing personal/group schema. Never deletes original app records.
+begin;
+create schema if not exists tagbible_ach;
+revoke all on schema tagbible_ach from public,anon,authenticated,service_role;
+create table if not exists tagbible_ach.config(id text primary key,definition jsonb not null);
+-- CONFIG_SEED
+create table if not exists tagbible_ach.readings(user_id uuid references auth.users(id) on delete cascade,day date,personal boolean not null default false,shared boolean not null default false,first_at timestamptz not null default clock_timestamp(),historical boolean not null default false,primary key(user_id,day));
+create table if not exists tagbible_ach.activity(user_id uuid references auth.users(id) on delete cascade,kind text,day date,first_at timestamptz not null default clock_timestamp(),primary key(user_id,kind,day));
+create table if not exists tagbible_ach.contributions(group_id uuid references public.eyebible_groups(id),user_id uuid references auth.users(id) on delete cascade,day date,active boolean not null default true,first_at timestamptz not null default clock_timestamp(),historical boolean not null default false,primary key(group_id,user_id,day));
+create table if not exists tagbible_ach.targets(group_id uuid references public.eyebible_groups(id),week date,participants integer not null check(participants>0 and participants<=100000),primary key(group_id,week));
+create table if not exists tagbible_ach.weeks(group_id uuid references public.eyebible_groups(id),week date,target_participants integer not null,target integer not null,completed integer not null default 0,achieved_at timestamptz,finalized_at timestamptz,primary key(group_id,week));
+create table if not exists tagbible_ach.participation(user_id uuid references auth.users(id) on delete cascade,week date,group_id uuid references public.eyebible_groups(id),qualifying integer not null,achieved_at timestamptz not null,primary key(user_id,week));
+create table if not exists tagbible_ach.personal_awards(user_id uuid references auth.users(id) on delete cascade,achievement_id text references tagbible_ach.config(id),unlocked_at timestamptz not null,metadata jsonb not null default '{}',primary key(user_id,achievement_id));
+create table if not exists tagbible_ach.group_awards(group_id uuid references public.eyebible_groups(id),achievement_id text references tagbible_ach.config(id),unlocked_at timestamptz not null,metadata jsonb not null default '{}',primary key(group_id,achievement_id));
+create table if not exists tagbible_ach.halos(user_id uuid references auth.users(id) on delete cascade,level integer check(level between 1 and 10),first_at timestamptz not null,primary key(user_id,level));
+create table if not exists tagbible_ach.events(id uuid primary key default gen_random_uuid(),event_key text unique not null,kind text not null,user_id uuid references auth.users(id) on delete cascade,group_id uuid references public.eyebible_groups(id),created_at timestamptz not null default clock_timestamp(),data jsonb not null default '{}');
+create table if not exists tagbible_ach.notifications(event_id uuid references tagbible_ach.events(id) on delete cascade,user_id uuid references auth.users(id) on delete cascade,popup_shown_at timestamptz,popup_ack_at timestamptz,read_at timestamptz,primary key(event_id,user_id));
+alter table tagbible_ach.notifications add column if not exists claim_token text;
+create table if not exists tagbible_ach.migrations(user_id uuid primary key references auth.users(id) on delete cascade,done_at timestamptz not null default clock_timestamp());
+create index if not exists ach_contribution_group on tagbible_ach.contributions(group_id,day) where active;
+create index if not exists ach_notice_user on tagbible_ach.notifications(user_id) where read_at is null;
+do $$declare t text;begin for t in select tablename from pg_tables where schemaname='tagbible_ach' loop execute format('alter table tagbible_ach.%I enable row level security',t);end loop;end$$;
+revoke all on all tables in schema tagbible_ach from public,anon,authenticated,service_role;
+
+create or replace function tagbible_ach.today() returns date language sql stable as $$select (now() at time zone 'Asia/Taipei')::date$$;
+create or replace function tagbible_ach.week(d date) returns date language sql immutable as $$select d-extract(dow from d)::integer$$;
+create or replace function tagbible_ach.date(s text) returns date language plpgsql immutable as $$declare d date;begin if s !~ '^\d{4}-\d{2}-\d{2}$' then return null;end if;d:=s::date;if d::text<>s then return null;end if;return d;exception when others then return null;end$$;
+-- JSON key spacing in existing snapshots is significant; use array lookup rather than serialization.
+create or replace function tagbible_ach.reading_day(records jsonb,k text) returns date language plpgsql immutable as $$declare x record;p jsonb;d date;begin
+ d:=tagbible_ach.date(coalesce(records->('["readings",'||to_jsonb(k)::text||']')->>'date',records->jsonb_build_array('readings',k)::text->>'date'));if d is not null then return d;end if;d:=tagbible_ach.date(k);if d is not null then return d;end if;
+ for x in select key,value from jsonb_each(records) loop
+  begin p:=x.key::jsonb;exception when others then continue;end;
+  if p->>0='readings' and p->>1=k then return tagbible_ach.date(x.value->>'date');end if;
+ end loop;return tagbible_ach.date(k);
+end$$;
+create or replace function tagbible_ach.stats(u uuid) returns jsonb language plpgsql stable security definer set search_path=pg_catalog,public as $$
+declare total integer;last_day date;streak integer:=0;longest integer:=0;level integer:=0;d date;run integer:=0;previous date;restart_run boolean:=false;steady integer:=0;begin
+ select count(*),max(day) into total,last_day from tagbible_ach.readings where user_id=u and (personal or shared) and day<=tagbible_ach.today();
+ for d in select day from tagbible_ach.readings where user_id=u and (personal or shared) and day<=tagbible_ach.today() order by day loop if previous is not null and d-previous>=8 then restart_run:=true;elsif d is distinct from previous+1 then restart_run:=false;end if;run:=case when d=previous+1 then run+1 else 1 end;longest:=greatest(longest,run);previous:=d;if d>=tagbible_ach.today()-3 then streak:=greatest(streak,run);end if;end loop;
+ select coalesce(max(c),0) into steady from (select count(*) over(order by day range between interval '29 days' preceding and current row)c from tagbible_ach.readings where user_id=u and (personal or shared))x;
+ select coalesce(max((definition->>'level')::integer),0) into level from tagbible_ach.config where definition->>'kind'='halo' and (definition->>'days')::integer<=streak;
+ return jsonb_build_object('total',total,'last',last_day,'streak',streak,'longest',longest,'level',level,'participation',(select count(*) from tagbible_ach.participation where user_id=u),'metrics',jsonb_build_object('steady',steady,'restart',case when restart_run and last_day>=tagbible_ach.today()-3 then least(run,3) else 0 end,'month',(select count(*) from (select date_trunc('month',day)::date m,count(*) c from tagbible_ach.readings where user_id=u and (personal or shared) group by 1)x where c=extract(day from m+interval '1 month -1 day')),'highlight',(select count(*) from tagbible_ach.activity where user_id=u and kind='highlight'),'share',(select count(*) from tagbible_ach.activity where user_id=u and kind='share'),'reply',(select count(*) from tagbible_ach.activity where user_id=u and kind='reply')));
+end$$;
+-- Lean public-avatar calculation: no private metrics or award scans per avatar.
+create or replace function tagbible_ach.halo(u uuid) returns integer language sql stable security definer set search_path=pg_catalog,public as $$
+ with ordered as(select day,day-(row_number() over(order by day))::integer segment from tagbible_ach.readings where user_id=u and (personal or shared) and day<=tagbible_ach.today()),
+ runs as(select count(*) n,max(day) last_day from ordered group by segment),
+ current_run as(select coalesce(max(n),0) n from runs where last_day>=tagbible_ach.today()-3)
+ select coalesce(max((definition->>'level')::integer),0) from tagbible_ach.config,current_run where definition->>'kind'='halo' and (definition->>'days')::integer<=current_run.n
+$$;
+create or replace function tagbible_ach.emit(k text,kind text,u uuid,g uuid,data jsonb,silent boolean default false) returns void language plpgsql security definer set search_path=pg_catalog,public as $$declare eid uuid;begin
+ if silent then return;end if;
+ insert into tagbible_ach.events(event_key,kind,user_id,group_id,data) values(k,kind,u,g,data) on conflict(event_key) do nothing returning id into eid;
+ if eid is null then return;end if;
+ if u is not null then insert into tagbible_ach.notifications(event_id,user_id) values(eid,u) on conflict do nothing;
+ else insert into tagbible_ach.notifications(event_id,user_id) select eid,user_id from public.eyebible_members where group_id=g on conflict do nothing;end if;
+end$$;
+create or replace function tagbible_ach.award(u uuid,g uuid,badge text,at_time timestamptz,silent boolean default false) returns void language plpgsql security definer set search_path=pg_catalog,public as $$declare n integer;begin
+ if u is not null then insert into tagbible_ach.personal_awards values(u,badge,at_time,jsonb_build_object('historical',silent)) on conflict do nothing;
+ else insert into tagbible_ach.group_awards values(g,badge,at_time,jsonb_build_object('historical',silent)) on conflict do nothing;end if;
+ get diagnostics n=row_count;
+ if n>0 then perform tagbible_ach.emit('badge:'||coalesce(u::text,g::text)||':'||badge,'badge',u,g,jsonb_build_object('achievementId',badge),silent);end if;
+end$$;
+create or replace function tagbible_ach.recompute_user(u uuid,silent boolean default false) returns void language plpgsql security definer set search_path=pg_catalog,public as $$
+declare s jsonb;def record;metric integer;qual boolean;d date;prev date;run integer:=0;restart boolean:=false;lev integer;n integer;award_time timestamptz;begin
+ perform pg_advisory_xact_lock(hashtextextended(u::text,0));s:=tagbible_ach.stats(u);
+ for def in select id,definition b from tagbible_ach.config where definition->>'kind' in ('reading','special','member') loop
+  metric:=0;qual:=false;
+  if def.b->>'kind'='reading' then metric:=(s->>'total')::integer;
+  elsif def.b->>'kind'='member' then select count(*) into metric from tagbible_ach.participation where user_id=u;
+  elsif def.b->>'metric' in ('highlight','share','reply') then select count(*) into metric from tagbible_ach.activity where user_id=u and kind=def.b->>'metric';
+  elsif def.b->>'metric'='month' then select count(*) into metric from (select date_trunc('month',day)::date m,count(*) c from tagbible_ach.readings where user_id=u and (personal or shared) group by 1) x where c=extract(day from m+interval '1 month -1 day');
+  elsif def.b->>'metric'='steady' then select coalesce(max(c),0) into metric from (select count(*) over(order by day range between interval '29 days' preceding and current row)c from tagbible_ach.readings where user_id=u and (personal or shared))x;
+  elsif def.b->>'metric'='restart' then
+   prev:=null;run:=0;restart:=false;
+   for d in select day from tagbible_ach.readings where user_id=u and (personal or shared) order by day loop
+    if prev is not null and d-prev>=8 then restart:=true;run:=1;elsif d=prev+1 then run:=run+1;else restart:=false;run:=1;end if;
+    if restart and run>=3 then metric:=3;exit;end if;prev:=d;
+   end loop;
+  end if;
+  if metric>=(def.b->>'threshold')::integer then
+   award_time:=clock_timestamp();
+   if def.b->>'kind'='member' then select achieved_at into award_time from tagbible_ach.participation where user_id=u order by achieved_at,week offset ((def.b->>'threshold')::integer-1) limit 1;end if;
+   perform tagbible_ach.award(u,null,def.id,award_time,silent);
+  end if;
+ end loop;
+ -- Historical longest runs seed all prior levels without replaying low-level popups.
+ for lev in select (definition->>'level')::integer from tagbible_ach.config where definition->>'kind'='halo' and (definition->>'days')::integer<=case when silent then (s->>'longest')::integer else (s->>'streak')::integer end loop
+  insert into tagbible_ach.halos values(u,lev,clock_timestamp()) on conflict do nothing;get diagnostics n=row_count;
+  if n>0 then perform tagbible_ach.emit('halo:'||u||':'||lev,'halo',u,null,jsonb_build_object('level',lev,'days',(s->>'streak')::integer),silent);end if;
+ end loop;
+end$$;
+create or replace function tagbible_ach.sync_personal(u uuid,records jsonb,silent boolean default false) returns void language plpgsql security definer set search_path=pg_catalog,public as $$
+declare x record;p jsonb;d date;completed date[]:='{}';canceled date[]:='{}';begin
+ perform pg_advisory_xact_lock(hashtextextended(u::text,0));
+ for x in select key,value from jsonb_each(records) loop
+  begin p:=x.key::jsonb;exception when others then continue;end;
+  if p->>0='checkins' and x.value='true'::jsonb then d:=tagbible_ach.reading_day(records,p->>1);
+   if d is not null and d<=tagbible_ach.today() and (silent or d>=tagbible_ach.today()-2 or exists(select 1 from tagbible_ach.readings where user_id=u and day=d)) then completed:=array_append(completed,d);end if;
+  elsif p->>0 in ('fullMarks','highlights') and x.value not in ('null'::jsonb,'false'::jsonb,'[]'::jsonb,'{}'::jsonb,'""'::jsonb) then
+   d:=tagbible_ach.reading_day(records,p->>1);if d is not null and d<=tagbible_ach.today() then insert into tagbible_ach.activity values(u,'highlight',d,clock_timestamp()) on conflict do nothing;end if;
+  end if;
+ end loop;
+ with changes as (update tagbible_ach.readings set personal=false where user_id=u and personal and not(day=any(completed)) returning day) select coalesce(array_agg(day),'{}') into canceled from changes;
+ insert into tagbible_ach.readings(user_id,day,personal,historical) select distinct u,dd.day_value,true,silent from unnest(completed) as dd(day_value) on conflict(user_id,day) do update set personal=true;
+ -- Personal cancellation also corrects retained contribution records, including past groups.
+ update tagbible_ach.contributions c set active=false where c.user_id=u and c.active and c.day=any(canceled);
+ update tagbible_ach.readings r set shared=exists(select 1 from tagbible_ach.contributions c where c.user_id=u and c.day=r.day and c.active) where r.user_id=u;
+ perform tagbible_ach.recompute_user(u,silent);
+end$$;
+create or replace function tagbible_ach.recompute_group(g uuid,silent boolean default false) returns void language plpgsql security definer set search_path=pg_catalog,public as $$
+declare w date;start_week date;target_n integer;row_week tagbible_ach.weeks;done integer;at_time timestamptz;def record;total integer;wins integer;part record;begin
+ -- Separate group namespace; all callers hold the actor lock before this lock.
+ perform pg_advisory_xact_lock(hashtextextended('ach-group:'||g,0));
+ select min(week) into start_week from tagbible_ach.targets where group_id=g;
+ if start_week is not null then
+  for w in select generate_series(start_week,tagbible_ach.week(tagbible_ach.today()),interval '7 days')::date loop
+   select participants into target_n from tagbible_ach.targets where group_id=g and week<=w order by week desc limit 1;
+   insert into tagbible_ach.weeks(group_id,week,target_participants,target) values(g,w,target_n,target_n*(select (definition->>'weeklyMultiplier')::integer from tagbible_ach.config where id='_rules')) on conflict do nothing;
+   select * into row_week from tagbible_ach.weeks where group_id=g and week=w;
+   if row_week.finalized_at is not null then continue;end if;
+   select count(*) into done from tagbible_ach.contributions where group_id=g and active and day between w and w+6;
+   at_time:=case when done>=row_week.target then coalesce(row_week.achieved_at,clock_timestamp()) end;
+   update tagbible_ach.weeks set completed=done,achieved_at=at_time,finalized_at=case when tagbible_ach.today()>w+8 then ((w+9)::timestamp at time zone 'Asia/Taipei') end where group_id=g and week=w;
+   if done>=row_week.target then perform tagbible_ach.emit('week:'||g||':'||w,'week',null,g,jsonb_build_object('week',w,'completed',done,'target',row_week.target),silent);end if;
+   if tagbible_ach.today()>w+8 and done>=row_week.target then
+    insert into tagbible_ach.participation(user_id,week,group_id,qualifying,achieved_at) select user_id,w,g,count(*),((w+9)::timestamp at time zone 'Asia/Taipei') from tagbible_ach.contributions where group_id=g and active and day between w and w+6 group by user_id on conflict(user_id,week) do nothing;
+   end if;
+  end loop;
+ end if;
+ select count(*) into total from tagbible_ach.contributions where group_id=g and active;
+ select count(*) into wins from tagbible_ach.weeks where group_id=g and finalized_at is not null and achieved_at is not null;
+ for def in select id,definition b from tagbible_ach.config where definition->>'kind' in ('group','groupWeekly') loop
+  if (case when def.b->>'kind'='group' then total else wins end)>=(def.b->>'threshold')::integer then
+   at_time:=clock_timestamp();if def.b->>'kind'='groupWeekly' then select finalized_at into at_time from tagbible_ach.weeks where group_id=g and finalized_at is not null and achieved_at is not null order by week offset ((def.b->>'threshold')::integer-1) limit 1;end if;
+   perform tagbible_ach.award(null,g,def.id,at_time,silent);
+  end if;
+ end loop;
+ -- Participant award calculation is performed by each recipient's refresh (avoids
+ -- locking another user's state while a group transaction is in progress).
+end$$;
+
+create or replace function tagbible_ach.personal_changed() returns trigger language plpgsql security definer set search_path=pg_catalog,public as $$begin
+ if TG_OP='UPDATE' and NEW.payload=OLD.payload then return NEW;end if;
+ perform tagbible_ach.sync_personal(NEW.user_id,NEW.payload->'records');return NEW;
+end$$;
+create or replace function tagbible_ach.completion_changed() returns trigger language plpgsql security definer set search_path=pg_catalog,public as $$declare u uuid;g uuid;d date;begin
+ if TG_OP='DELETE' then u:=OLD.user_id;g:=OLD.group_id;d:=OLD.date;else u:=NEW.user_id;g:=NEW.group_id;d:=NEW.date;end if;
+ perform pg_advisory_xact_lock(hashtextextended(u::text,0));
+ if TG_OP='INSERT' then
+  -- Preserve the original write/offline outbox behavior. A newly received expired
+  -- date is retained by the original app, but cannot mint new weekly credit.
+  if d<tagbible_ach.today()-2 or d>tagbible_ach.today() then return NEW;end if;
+  if not exists(select 1 from public.eyebible_members where user_id=u and group_id=g and not exists(select 1 from tagbible_ach.readings rr where rr.user_id=u and rr.day=d and (rr.personal or rr.shared) and (rr.first_at<public.eyebible_members.joined_at or rr.historical and d<(public.eyebible_members.joined_at at time zone 'Asia/Taipei')::date))) then return NEW;end if;
+  insert into tagbible_ach.contributions(group_id,user_id,day) values(g,u,d) on conflict(group_id,user_id,day) do update set active=true;
+  insert into tagbible_ach.readings(user_id,day,shared) values(u,d,true) on conflict(user_id,day) do update set shared=true;
+ else
+  update tagbible_ach.contributions set active=false where user_id=u and group_id=g and day=d;
+  update tagbible_ach.readings set shared=false where user_id=u and day=d;
+ end if;
+ perform tagbible_ach.recompute_user(u);perform tagbible_ach.recompute_group(g);
+ if TG_OP='DELETE' then return OLD;else return NEW;end if;
+end$$;
+create or replace function tagbible_ach.interaction_changed() returns trigger language plpgsql security definer set search_path=pg_catalog,public as $$declare d date;k text;begin
+ if NEW.author_id is null or NEW.deleted_at is not null or trim(NEW.text)='' then return NEW;end if;
+ if TG_TABLE_NAME='eyebible_posts' then
+  d:=tagbible_ach.date(NEW.reading->>'date');k:='share';if d is null then return NEW;end if;
+ else
+  if coalesce(to_jsonb(NEW)->>'parent_reply_id','')<>'' then
+   if not exists(select 1 from public.eyebible_replies where id=(to_jsonb(NEW)->>'parent_reply_id')::uuid and author_id is distinct from NEW.author_id) then return NEW;end if;
+  elsif not exists(select 1 from public.eyebible_posts where id=NEW.post_id and author_id is distinct from NEW.author_id) then return NEW;end if;
+  d:=(NEW.created_at at time zone 'Asia/Taipei')::date;k:='reply';
+ end if;
+ perform pg_advisory_xact_lock(hashtextextended(NEW.author_id::text,0));
+ insert into tagbible_ach.activity(user_id,kind,day) values(NEW.author_id,k,d) on conflict do nothing;
+ perform tagbible_ach.recompute_user(NEW.author_id);return NEW;
+end$$;
+
+create or replace function public.achievement_action(p_action text default 'overview',p_data jsonb default '{}') returns jsonb language plpgsql security definer set search_path=pg_catalog,public as $$
+declare actor uuid:=auth.uid();g uuid;target_user uuid;w date;n integer;s jsonb;awards jsonb;group_data jsonb;peers jsonb;notices jsonb;def record;rec record;claimed uuid[]:='{}';begin
+ if actor is null then raise exception 'Authentication required' using errcode='42501';end if;
+ if jsonb_typeof(p_data) is distinct from 'object' or octet_length(p_data::text)>16000 then raise exception 'Invalid achievement request' using errcode='22023';end if;
+ if p_action<>'peer' then perform pg_advisory_xact_lock(hashtextextended(actor::text,0));end if;
+ select group_id into g from public.eyebible_members where user_id=actor;
+ if p_action='target' then
+  if g is null or not exists(select 1 from public.eyebible_groups where id=g and owner_id=actor) then raise exception 'Leader required' using errcode='42501';end if;
+  begin n:=(p_data->>'participants')::integer;exception when others then raise exception 'Invalid target' using errcode='22023';end;
+  if n is null or n<1 or n>100000 then raise exception 'Invalid target' using errcode='22023';end if;
+  perform pg_advisory_xact_lock(hashtextextended('ach-group:'||g,0));
+  w:=tagbible_ach.week(tagbible_ach.today());
+  if exists(select 1 from tagbible_ach.targets where group_id=g) then w:=w+7;end if;
+  insert into tagbible_ach.targets values(g,w,n) on conflict(group_id,week) do update set participants=excluded.participants;
+ elsif p_action in ('claim','release','ack','read') then
+  if jsonb_typeof(p_data->'ids') is distinct from 'array' or jsonb_array_length(p_data->'ids')>100 then raise exception 'Invalid events' using errcode='22023';end if;
+  for rec in select value #>> '{}' id from jsonb_array_elements(p_data->'ids') loop
+   -- Event belongs to this recipient; current group membership is checked again.
+   if p_action='claim' then
+    update tagbible_ach.notifications x set popup_shown_at=clock_timestamp(),claim_token=p_data->>'claimId' from tagbible_ach.events e where x.event_id=rec.id::uuid and x.user_id=actor and x.event_id=e.id and (e.user_id=actor and e.group_id is null or e.group_id=g and (e.user_id is null or e.user_id=actor)) and (e.kind<>'week' or exists(select 1 from tagbible_ach.weeks z where z.group_id=e.group_id and z.week=tagbible_ach.date(e.data->>'week') and z.achieved_at is not null)) and x.popup_shown_at is null and x.popup_ack_at is null;
+    if found then claimed:=array_append(claimed,rec.id::uuid);end if;
+   elsif p_action='release' then update tagbible_ach.notifications set popup_shown_at=null,claim_token=null where event_id=rec.id::uuid and user_id=actor and claim_token=p_data->>'claimId' and popup_ack_at is null and read_at is null;
+   elsif p_action='ack' then update tagbible_ach.notifications x set popup_ack_at=coalesce(x.popup_ack_at,clock_timestamp()) from tagbible_ach.events e where x.event_id=rec.id::uuid and x.user_id=actor and x.event_id=e.id and (e.user_id=actor and e.group_id is null or e.group_id=g and (e.user_id is null or e.user_id=actor)) and (e.kind<>'week' or exists(select 1 from tagbible_ach.weeks z where z.group_id=e.group_id and z.week=tagbible_ach.date(e.data->>'week') and z.achieved_at is not null));
+   else update tagbible_ach.notifications x set read_at=coalesce(x.read_at,clock_timestamp()) from tagbible_ach.events e where x.event_id=rec.id::uuid and x.user_id=actor and x.event_id=e.id and (e.user_id=actor and e.group_id is null or e.group_id=g and (e.user_id is null or e.user_id=actor)) and (e.kind<>'week' or exists(select 1 from tagbible_ach.weeks z where z.group_id=e.group_id and z.week=tagbible_ach.date(e.data->>'week') and z.achieved_at is not null));end if;
+  end loop;
+  return jsonb_build_object('ok',true,'claimed',to_jsonb(claimed));
+ elsif p_action='peer' then
+  begin target_user:=(p_data->>'userId')::uuid;exception when others then raise exception 'Invalid member' using errcode='22023';end;
+  if target_user is null or (target_user<>actor and (g is null or not exists(select 1 from public.eyebible_members where user_id=target_user and group_id=g))) then raise exception 'Active group membership required' using errcode='42501';end if;
+  perform tagbible_ach.recompute_user(target_user);
+  select coalesce(jsonb_agg(jsonb_build_object('id',a.achievement_id,'unlockedAt',a.unlocked_at,'historical',a.metadata->'historical') order by a.unlocked_at desc),'[]') into awards from tagbible_ach.personal_awards a join tagbible_ach.config c on c.id=a.achievement_id where a.user_id=target_user and (target_user=actor or (c.definition->>'public')::boolean);
+  s:=jsonb_build_object('level',tagbible_ach.halo(target_user));
+  return jsonb_build_object('userId',target_user,'halo',jsonb_build_object('level',s->'level'),'awards',awards);
+ elsif p_action<>'overview' then raise exception 'Unknown action' using errcode='22023';end if;
+ if g is not null then perform tagbible_ach.recompute_group(g);end if;
+ perform tagbible_ach.recompute_user(actor);
+ if g is not null then
+  -- One batched public summary. Never return peers' calendars or private metrics.
+  select coalesce(jsonb_agg(jsonb_build_object('userId',user_id,'level',tagbible_ach.halo(user_id))),'[]') into peers from public.eyebible_members where group_id=g;
+  select jsonb_build_object('id',g,'targetParticipants',(select participants from tagbible_ach.targets where group_id=g and week<=tagbible_ach.week(tagbible_ach.today()) order by week desc limit 1),'nextTarget',(select participants from tagbible_ach.targets where group_id=g and week>tagbible_ach.week(tagbible_ach.today()) order by week limit 1),'total',(select count(*) from tagbible_ach.contributions where group_id=g and active),'successfulWeeks',(select count(*) from tagbible_ach.weeks where group_id=g and finalized_at is not null and achieved_at is not null),'weeks',coalesce((select jsonb_agg(to_jsonb(x)-'group_id' order by week desc) from (select * from tagbible_ach.weeks where group_id=g order by week desc limit 2)x),'[]'),'lastSuccess',(select max(week) from tagbible_ach.weeks where group_id=g and achieved_at is not null),'awards',coalesce((select jsonb_agg(jsonb_build_object('id',achievement_id,'unlockedAt',unlocked_at,'historical',metadata->'historical')) from tagbible_ach.group_awards where group_id=g),'[]'),'leader',exists(select 1 from public.eyebible_groups where id=g and owner_id=actor)) into group_data;
+  perform tagbible_ach.emit('start:'||g||':'||tagbible_ach.week(tagbible_ach.today())||':'||actor,'start',actor,g,jsonb_build_object('week',tagbible_ach.week(tagbible_ach.today())),group_data->>'targetParticipants' is null);
+ end if;
+ select coalesce(jsonb_agg(jsonb_build_object('id',achievement_id,'unlockedAt',unlocked_at,'historical',metadata->'historical') order by unlocked_at desc),'[]') into awards from tagbible_ach.personal_awards where user_id=actor;
+ select coalesce(jsonb_agg(jsonb_build_object('id',e.id,'kind',e.kind,'groupId',e.group_id,'data',e.data,'shown',x.popup_shown_at is not null,'ack',x.popup_ack_at is not null,'read',x.read_at is not null) order by e.created_at),'[]') into notices from tagbible_ach.notifications x join tagbible_ach.events e on e.id=x.event_id where x.user_id=actor and (e.user_id=actor and e.group_id is null or e.group_id=g and (e.user_id is null or e.user_id=actor)) and (e.kind<>'week' or exists(select 1 from tagbible_ach.weeks z where z.group_id=e.group_id and z.week=tagbible_ach.date(e.data->>'week') and z.achieved_at is not null)) and (x.read_at is null or x.popup_ack_at is null);
+ return jsonb_build_object('version',1,'userId',actor,'stats',tagbible_ach.stats(actor),'awards',awards,'peers',coalesce(peers,'[]'),'group',group_data,'notifications',notices);
+end$$;
+revoke all on all functions in schema tagbible_ach from public,anon,authenticated,service_role;
+revoke all on function public.achievement_action(text,jsonb) from public,anon;
+grant execute on function public.achievement_action(text,jsonb) to authenticated;
+
+-- Historical backfill: no weekly targets invented, no popup/notification flood.
+-- On re-run only new users are scanned; unique constraints prevent re-awards.
+do $$declare r record;x record;begin
+ for r in select user_id,payload from public.personal_states where user_id not in(select user_id from tagbible_ach.migrations) loop
+  perform tagbible_ach.sync_personal(r.user_id,r.payload->'records',true);insert into tagbible_ach.migrations(user_id) values(r.user_id) on conflict do nothing;
+ end loop;
+ insert into tagbible_ach.contributions(group_id,user_id,day,historical)
+ select c.group_id,c.user_id,c.date,true from public.eyebible_completions c where c.date<=(now() at time zone 'Asia/Taipei')::date on conflict do nothing;
+ insert into tagbible_ach.readings(user_id,day,shared,historical) select distinct user_id,day,true,true from tagbible_ach.contributions where active on conflict(user_id,day) do update set shared=true;
+ insert into tagbible_ach.activity(user_id,kind,day,first_at) select author_id,'share',tagbible_ach.date(reading->>'date'),created_at from public.eyebible_posts where author_id is not null and deleted_at is null and trim(text)<>'' and tagbible_ach.date(reading->>'date') is not null on conflict do nothing;
+ insert into tagbible_ach.activity(user_id,kind,day,first_at) select rr.author_id,'reply',(rr.created_at at time zone 'Asia/Taipei')::date,rr.created_at from public.eyebible_replies rr join public.eyebible_posts pp on pp.id=rr.post_id where rr.author_id is not null and rr.author_id is distinct from pp.author_id and rr.deleted_at is null and trim(rr.text)<>'' on conflict do nothing;
+ for r in select distinct user_id from tagbible_ach.readings union select distinct user_id from tagbible_ach.activity loop perform tagbible_ach.recompute_user(r.user_id,true);end loop;
+ for r in select id from public.eyebible_groups loop perform tagbible_ach.recompute_group(r.id,true);end loop;
+end$$;
+create or replace trigger achievement_personal_sync after insert or update on public.personal_states for each row execute function tagbible_ach.personal_changed();
+create or replace trigger achievement_completion_sync after insert or delete on public.eyebible_completions for each row execute function tagbible_ach.completion_changed();
+create or replace trigger achievement_post_sync after insert on public.eyebible_posts for each row execute function tagbible_ach.interaction_changed();
+create or replace trigger achievement_reply_sync after insert on public.eyebible_replies for each row execute function tagbible_ach.interaction_changed();
+commit;
+notify pgrst,'reload schema';
