@@ -31,3 +31,5 @@
 .achievement-grid{align-items:start}.achievement-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;align-self:start;width:100%}.achievement-tile .achievement-medal{flex:none;margin:0 auto 6px}.achievement-tile .achievement-name{display:block;min-height:0;line-height:1.5;width:100%}.achievement-tile .achievement-rule,.achievement-tile .achievement-current{display:block;box-sizing:border-box;width:100%;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}.achievement-tile .achievement-rule{margin-top:3px}.achievement-tile .achievement-current{margin-top:0}
 
 .achievement-tile .achievement-rule{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;max-height:3em;min-height:0;overflow:hidden;text-overflow:ellipsis;line-height:1.5;margin-top:2px}.achievement-tile .achievement-current{margin-top:0}
+
+.achievement-tile:disabled{opacity:1;cursor:default;color:var(--ink)}
