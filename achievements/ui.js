@@ -10,7 +10,7 @@ function createModal(id,title){const bg=document.createElement('div');bg.id=id;b
 const collection=createModal('achievementCollection','成就收藏'),detail=createModal('achievementDetail','成就詳情'),popup=createModal('achievementPopup','解鎖新成就');
 function person(id){if(id===uid||id===app.getState().userId){const s=app.getState();return {id,name:s.name||'我',avatar:s.avatar,image:s.image}}return people.get(id)||{id,name:'成員',avatar:'🌿'}}
 function haloAttributes(level){const h=cfg.halos.find(h=>h.level===Number(level));return h?`class="avatar ach-halo" data-ach-level="${h.level}" style="--ach-color:${h.color};--ach-accent:${h.accent};--ach-weight:${h.weight}px;--ach-glow:${h.glow}px"`:'class="avatar"'}
-function previewAvatar(p,level){return `<span ${haloAttributes(level)}>${p.image&&/^data:image\/(png|jpeg|webp);base64,/.test(p.image)?`<img src="${esc(p.image)}" alt="">`:esc(p.avatar||'🌿')}</span>`}
+function previewAvatar(p,level){return `<span ${haloAttributes(level)}>${app.avatarContent(p.avatar,p.image)}</span>`}
 function tile(b,award){return `<button class="achievement-tile ${award?'':'locked'}" data-badge="${b.id}">${icons.svg(b)}<span>${b.name}</span><small>${award?'已取得':'尚未取得'}</small></button>`}
 function bindTiles(root,awards,own=true){root.querySelectorAll('[data-badge]').forEach(b=>b.onclick=()=>showBadge(b.dataset.badge,awards.find(a=>a.id===b.dataset.badge),own))}
 function progress(b){if(!data)return 0;if(b.kind==='reading')return data.stats.total;if(b.kind==='member')return data.stats.participation||0;if(b.kind==='group')return data.group?.total||0;if(b.kind==='groupWeekly')return data.group?.successfulWeeks||0;return data.stats.metrics?.[b.metric]||0}

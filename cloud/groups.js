@@ -13,7 +13,7 @@ let visibleLimit=5,mutationVersion=0,ownReplyPin=null,feedReadVersion=0,archiveR
 const image=v=>typeof v==='string'&&v.length<=400000&&/^data:image\/(png|jpeg|webp);base64,/.test(v)?v:'';
 const photos=new Map();
 function photoURL(value){const valid=image(value);if(!valid)return '';if(photos.has(valid))return photos.get(valid);try{const [head,encoded]=valid.split(','),bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)),url=URL.createObjectURL(new Blob([bytes],{type:head.slice(5,head.indexOf(';'))}));photos.set(valid,url);return url}catch(_){return ''}}
-function avatar(m){const source=photoURL(m.image);return `<span class="avatar" data-ach-user="${esc(m.authorId||m.id||uid)}">${source?`<img src="${esc(source)}" alt="個人頭像">`:esc(m.avatar||'🌿')}</span>`}
+function avatar(m){const source=photoURL(m.image);return `<span class="avatar" data-ach-user="${esc(m.authorId||m.id||uid)}">${app.avatarContent(m.avatar,source)}</span>`}
 const taipeiFormatter=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'});
 const taipeiDate=value=>{const date=new Date(value);if(!Number.isFinite(date.getTime()))return '';const parts=Object.fromEntries(taipeiFormatter.formatToParts(date).map(p=>[p.type,p.value]));return parts.year+'-'+parts.month+'-'+parts.day};
 const profile=()=>{const s=app.getState();return {name:s.name||'我',avatar:s.avatar||'🌿',image:s.image||''}};
