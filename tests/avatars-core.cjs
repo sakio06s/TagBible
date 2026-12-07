@@ -13,3 +13,5 @@ assert.equal(new Set(a.items.map(x=>x.box.join(','))).size,42);
 const columns=[128,302,475,648,820,994],rows=[151,335,518,702,886,1071,1259];
 a.items.forEach((item,i)=>assert.deepEqual(item.box,[columns[i%6]-79,rows[Math.floor(i/6)]-79,158,158]));
 console.log('PASS original JPEG digest, all 42 grid positions and complete single-atlas mapping');
+
+const transparent=fs.readFileSync(path.join(__dirname,'../assets/avatars/shane-sheet-v3.png'));assert.equal(transparent[25],6,'RGBA atlas');assert.equal(transparent.readUInt32BE(16),1122);assert.equal(transparent.readUInt32BE(20),1402);assert.equal(a.atlases.original.src,'/assets/avatars/shane-sheet-v3.png');
