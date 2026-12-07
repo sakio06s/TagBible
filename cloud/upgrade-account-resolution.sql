@@ -43,7 +43,10 @@ begin
  if role_name is distinct from 'service_role' and actor is not null then
   perform pg_advisory_xact_lock(hashtextextended(actor::text,0));
   if exists(select 1 from tagbible_account_private.retired where user_id=actor) then raise exception 'Account retired' using errcode='42501';end if;
-  if TG_TABLE_NAME='eyebible_groups' and TG_OP<>'DELETE' and exists(select 1 from tagbible_account_private.retired where user_id=NEW.owner_id) then raise exception 'Owner retired' using errcode='42501';end if;
+  -- Resolve owner_id only for group rows; SQL AND does not guard record fields.
+  if TG_TABLE_NAME='eyebible_groups' and TG_OP<>'DELETE' then
+   if exists(select 1 from tagbible_account_private.retired where user_id=NEW.owner_id) then raise exception 'Owner retired' using errcode='42501';end if;
+  end if;
  end if;
  if TG_OP='DELETE' then return OLD;else return NEW;end if;
 end$$;

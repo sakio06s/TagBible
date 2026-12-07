@@ -19,5 +19,6 @@ create table public.eyebible_feedback_reads(admin_id uuid references public.eyeb
 SQL
 docker exec -i "$container" psql -U postgres -v ON_ERROR_STOP=1 < cloud/upgrade-account-resolution.sql >/dev/null
 docker exec -i "$container" psql -U postgres -v ON_ERROR_STOP=1 < cloud/upgrade-account-resolution.sql >/dev/null
+docker exec -i "$container" psql -U postgres -v ON_ERROR_STOP=1 < tests/account-resolution-normal.sql
 docker exec -i "$container" psql -U postgres -v ON_ERROR_STOP=1 < tests/account-resolution.sql
 printf '%s\n' 'PASS disposable SQL: service-only proofs, stale/expired previews, exact choice, protected roles, preserved keeper/other authors, quarantine and staged retries'
