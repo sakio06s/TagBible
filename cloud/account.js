@@ -2,6 +2,9 @@
 (async function(){
 'use strict';
 const app=window.EyeBibleApp,core=window.EyeBibleCloudCore,$=id=>document.getElementById(id),cfg=window.EYEBIBLE_CLOUD||{};
+// A misconfigured Supabase redirect must never let the main auth client consume
+// the secondary verification callback/PKCE code.
+try{const flow=JSON.parse(sessionStorage.getItem('tagbible.resolution.flow')||'null'),url=new URL(location.href);if(flow?.phase==='verify'&&(url.searchParams.has('code')||url.searchParams.has('error')||new URLSearchParams(url.hash.slice(1)).has('error'))){location.replace('/account-resolution/'+url.search+url.hash);return}}catch(_){}
 const LINE='custom:line',lineEnabled=cfg.lineEnabled===true;let resolution=null,resolutionBusy=false,suppressGuestImport=false;
 const isLineLinked=()=>!!user?.identities?.some(i=>i.provider===LINE);
 function oauthMessage(code){if(code==='manual_linking_disabled')return '帳號綁定尚未啟用，請聯絡管理者完成設定。';if(['identity_already_exists','identity_already_linked'].includes(code))return '這個 LINE 已連結到其他帳號，原本資料不會自動合併，請聯絡管理者。';if(['access_denied','user_cancelled'].includes(code))return '已取消授權，可以重新嘗試。';return '登入或綁定未完成，請重新嘗試；若持續失敗，請回報管理者。'}
