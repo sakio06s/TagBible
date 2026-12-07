@@ -1,6 +1,4 @@
-(async function(){
-'use strict';
-const KEY='tagbible.resolution.flow',AUTH='tagbible.resolution.auth',status=document.getElementById('resolutionCallbackStatus');
-try{const flow=JSON.parse(sessionStorage.getItem(KEY)||'null');if(!flow||flow.phase!=='verify'||Date.now()-flow.created>15*60000)throw Error();const cfg=window.EYEBIBLE_CLOUD,client=supabase.createClient(cfg.url,cfg.publishableKey,{auth:{storageKey:AUTH,storage:sessionStorage,persistSession:true,autoRefreshToken:false,detectSessionInUrl:true,flowType:'pkce'}});const {data,error}=await client.auth.getSession();if(error||!data.session?.user?.id)throw Error();flow.phase='verified';sessionStorage.setItem(KEY,JSON.stringify(flow));location.replace('/?account_resolution=return')}
-catch(_){status.textContent='未能完成 LINE 驗證。請回到原本的瀏覽器重新操作；兩邊帳號與資料都未刪除。';for(const key of Object.keys(sessionStorage))if(key.startsWith(AUTH))sessionStorage.removeItem(key);sessionStorage.removeItem(KEY)}
-})();
+/* Do not consume old secondary OAuth callbacks or resume deletion. */
+try{for(const key of Object.keys(sessionStorage))if(key==='tagbible.resolution.flow'||key.startsWith('tagbible.resolution.auth'))sessionStorage.removeItem(key)}catch(_){}
+document.getElementById('resolutionCallbackStatus').textContent='帳號綁定功能已停用，請返回 TagBible，以 Google 或 LINE 分別登入。原有帳號資料不會因開啟此頁而變更。';
+history.replaceState(null,'','/account-resolution/');
