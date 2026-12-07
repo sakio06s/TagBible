@@ -10,7 +10,7 @@ const server=http.createServer((req,res)=>{
  const pathname=new URL(req.url,'http://localhost').pathname;
  if(pathname==='/cloud/config.js'){res.setHeader('Content-Type','text/javascript');return res.end('window.EYEBIBLE_CLOUD='+JSON.stringify({url:'https://devices-test.supabase.co',publishableKey:'sb_publishable_test',authMode:'google',groupsEnabled:true})+';')}
  if(pathname.startsWith('/data/')){res.setHeader('Content-Type','application/json');return res.end(JSON.stringify(fixture))}
- const file=pathname==='/'?'/index.html':pathname;
+ if(require('./static-assets.cjs')(req,res))return;const file=pathname==='/'?'/index.html':pathname;
  if(!/^\/(index.html|assets\/(?:eyebible|tagbible-brand-source).png|cloud\/[a-z0-9./-]+)$/.test(file)){res.statusCode=404;return res.end()}
  res.setHeader('Content-Type',file.endsWith('.js')?'text/javascript':file.endsWith('.png')?'image/png':'text/html;charset=utf-8');res.end(fs.readFileSync(path.join(root,file)));
 });
@@ -33,6 +33,7 @@ const server=http.createServer((req,res)=>{
     if(u.pathname.endsWith('/logout'))return route.fulfill({json:{},headers});
     assert(u.pathname.startsWith('/rest/'),'unexpected authentication request: '+u.pathname);
     if(u.pathname.endsWith('/rpc/group_read')||u.pathname.endsWith('/rpc/group_feed'))return route.fulfill({json:{group:null,members:[],posts:[],unread:0},headers});
+    if(u.pathname.endsWith('/rpc/achievement_action'))return route.fulfill({status:404,json:{code:'PGRST202'},headers});
     if(u.pathname.includes('/rpc/')){
      const data=req.postDataJSON(),row=rows[actor];
      if(data.p_expected_revision!==row.revision)return route.fulfill({status:409,json:{code:'40001'},headers});
