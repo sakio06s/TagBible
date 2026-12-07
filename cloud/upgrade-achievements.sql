@@ -47,15 +47,15 @@ insert into tagbible_ach.config(id,definition) values
 ('group_weekly_30','{"id":"group_weekly_30","name":"恩典相伴","threshold":30,"motif":"dove","verse":"","kind":"groupWeekly","condition":"小組累積 30 個正式達標週次","public":true}'::jsonb),
 ('group_weekly_52','{"id":"group_weekly_52","name":"滿年同行","threshold":52,"motif":"crown","verse":"","kind":"groupWeekly","condition":"小組累積 52 個正式達標週次","public":true}'::jsonb),
 ('halo_1','{"level":1,"days":3,"color":"#23b950","accent":"#78ef73","family":"green","weight":2,"glow":6,"id":"halo_1","kind":"halo"}'::jsonb),
-('halo_2','{"level":2,"days":6,"color":"#09e54e","accent":"#b7ff67","family":"green","weight":3,"glow":8,"id":"halo_2","kind":"halo"}'::jsonb),
+('halo_2','{"level":2,"days":6,"color":"#09e54e","accent":"#b7ff67","family":"green","weight":2,"glow":8,"id":"halo_2","kind":"halo"}'::jsonb),
 ('halo_3','{"level":3,"days":9,"color":"#e9b900","accent":"#ffe84e","family":"yellow","weight":2,"glow":10,"id":"halo_3","kind":"halo"}'::jsonb),
-('halo_4','{"level":4,"days":12,"color":"#ffd100","accent":"#fff6a1","family":"yellow","weight":3,"glow":12,"id":"halo_4","kind":"halo"}'::jsonb),
+('halo_4','{"level":4,"days":12,"color":"#ffd100","accent":"#fff6a1","family":"yellow","weight":2,"glow":12,"id":"halo_4","kind":"halo"}'::jsonb),
 ('halo_5','{"level":5,"days":15,"color":"#168bff","accent":"#7cd4ff","family":"blue","weight":2,"glow":14,"id":"halo_5","kind":"halo"}'::jsonb),
-('halo_6','{"level":6,"days":18,"color":"#2968ff","accent":"#a0e9ff","family":"blue","weight":3,"glow":16,"id":"halo_6","kind":"halo"}'::jsonb),
+('halo_6','{"level":6,"days":18,"color":"#2968ff","accent":"#a0e9ff","family":"blue","weight":2,"glow":16,"id":"halo_6","kind":"halo"}'::jsonb),
 ('halo_7','{"level":7,"days":21,"color":"#00dcb7","accent":"#218bff","family":"tealblue","weight":2,"glow":18,"id":"halo_7","kind":"halo"}'::jsonb),
-('halo_8','{"level":8,"days":24,"color":"#00ffd1","accent":"#477bff","family":"tealblue","weight":3,"glow":20,"id":"halo_8","kind":"halo"}'::jsonb),
+('halo_8','{"level":8,"days":24,"color":"#00ffd1","accent":"#477bff","family":"tealblue","weight":2,"glow":20,"id":"halo_8","kind":"halo"}'::jsonb),
 ('halo_9','{"level":9,"days":27,"color":"#9650ff","accent":"#ff51bf","family":"violetpink","weight":2,"glow":22,"id":"halo_9","kind":"halo"}'::jsonb),
-('halo_10','{"level":10,"days":30,"color":"#f5b900","accent":"#fff2a0","family":"gold","weight":3,"glow":24,"id":"halo_10","kind":"halo"}'::jsonb),
+('halo_10','{"level":10,"days":30,"color":"#f5b900","accent":"#fff2a0","family":"gold","weight":2,"glow":24,"id":"halo_10","kind":"halo"}'::jsonb),
 ('_rules','{"id":"_rules","weeklyMultiplier":3}'::jsonb)
 on conflict(id) do update set definition=excluded.definition;
 create table if not exists tagbible_ach.readings(user_id uuid references auth.users(id) on delete cascade,day date,personal boolean not null default false,shared boolean not null default false,first_at timestamptz not null default clock_timestamp(),historical boolean not null default false,primary key(user_id,day));
