@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-08",
+  "reference": "哥林多後書9:8-15",
+  "title": "今日經文",
+  "verses": [
+    {
+      "id": "2CO.9.8",
+      "book": "哥林多後書",
+      "chapter": 9,
+      "verse": 8,
+      "reference": "哥林多後書 9:8",
+      "text": "神能將各樣的恩惠多多的加給你們，使你們凡事常常充足，能多行各樣善事。"
+    },
+    {
+      "id": "2CO.9.9",
+      "book": "哥林多後書",
+      "chapter": 9,
+      "verse": 9,
+      "reference": "哥林多後書 9:9",
+      "text": "如經上所記：他施捨錢財，賙濟貧窮；他的仁義存到永遠。"
+    },
+    {
+      "id": "2CO.9.10",
+      "book": "哥林多後書",
+      "chapter": 9,
+      "verse": 10,
+      "reference": "哥林多後書 9:10",
+      "text": "那賜種給撒種的，賜糧給人喫的，必多多加給你們種地的種子，又增添你們仁義的果子；"
+    },
+    {
+      "id": "2CO.9.11",
+      "book": "哥林多後書",
+      "chapter": 9,
+      "verse": 11,
+      "reference": "哥林多後書 9:11",
+      "text": "叫你們凡事富足，可以多多施捨，就藉着我們使感謝歸於神。"
+    },
+    {
+      "id": "2CO.9.12",
+      "book": "哥林多後書",
+      "chapter": 9,
+      "verse": 12,
+      "reference": "哥林多後書 9:12",
+      "text": "因為辦這供給的事，不但補聖徒的缺乏，而且叫許多人越發感謝神。"
+    },
+    {
+      "id": "2CO.9.13",
+      "book": "哥林多後書",
+      "chapter": 9,
+      "verse": 13,
+      "reference": "哥林多後書 9:13",
+      "text": "他們從這供給的事上得了憑據，知道你們承認基督順服他的福音，多多的捐錢給他們和眾人，便將榮耀歸與神。"
+    },
+    {
+      "id": "2CO.9.14",
+      "book": "哥林多後書",
+      "chapter": 9,
+      "verse": 14,
+      "reference": "哥林多後書 9:14",
+      "text": "他們也因神極大的恩賜顯在你們心裏，就切切的想念你們，為你們祈禱。"
+    },
+    {
+      "id": "2CO.9.15",
+      "book": "哥林多後書",
+      "chapter": 9,
+      "verse": 15,
+      "reference": "哥林多後書 9:15",
+      "text": "感謝神，因他有說不盡的恩賜！"
+    }
+  ],
+  "planSource": "https://www.duranno.tw/livinglife/index.php/daily",
+  "translation": "和合本（繁體、公版）",
+  "textSource": "https://raw.githubusercontent.com/seven1m/open-bibles/df3d5958933e0e1a62495fe95527b5949bb04a9f/chi-cuv.usfx.xml",
+  "licenseSource": "https://github.com/seven1m/open-bibles/blob/master/README.md"
+}
