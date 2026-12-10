@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "reference": "哥林多後書11:1-10",
+  "title": "今日經文",
+  "verses": [
+    {
+      "id": "2CO.11.1",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 1,
+      "reference": "哥林多後書 11:1",
+      "text": "但願你們寬容我這一點愚妄，其實你們原是寬容我的。"
+    },
+    {
+      "id": "2CO.11.2",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 2,
+      "reference": "哥林多後書 11:2",
+      "text": "我為你們起的憤恨，原是神那樣的憤恨。因為我曾把你們許配一個丈夫，要把你們如同貞潔的童女，獻給基督。"
+    },
+    {
+      "id": "2CO.11.3",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 3,
+      "reference": "哥林多後書 11:3",
+      "text": "我只怕你們的心或偏於邪，失去那向基督所存純一清潔的心，就像蛇用詭詐誘惑了夏娃一樣。"
+    },
+    {
+      "id": "2CO.11.4",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 4,
+      "reference": "哥林多後書 11:4",
+      "text": "假如有人來另傳一個耶穌，不是我們所傳過的；或者你們另受一個靈，不是你們所受過的；或者另得一個福音，不是你們所得過的；你們容讓他也就罷了。"
+    },
+    {
+      "id": "2CO.11.5",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 5,
+      "reference": "哥林多後書 11:5",
+      "text": "但我想，我一點不在那些最大的使徒以下。"
+    },
+    {
+      "id": "2CO.11.6",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 6,
+      "reference": "哥林多後書 11:6",
+      "text": "我的言語雖然粗俗，我的知識卻不粗俗。這是我們在凡事上向你們眾人顯明出來的。"
+    },
+    {
+      "id": "2CO.11.7",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 7,
+      "reference": "哥林多後書 11:7",
+      "text": "我因為白白傳神的福音給你們，就自居卑微，叫你們高升，這算是我犯罪嗎？"
+    },
+    {
+      "id": "2CO.11.8",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 8,
+      "reference": "哥林多後書 11:8",
+      "text": "我虧負了別的教會，向他們取了工價來給你們效力。"
+    },
+    {
+      "id": "2CO.11.9",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 9,
+      "reference": "哥林多後書 11:9",
+      "text": "我在你們那裏缺乏的時候，並沒有累着你們一個人；因我所缺乏的，那從馬其頓來的弟兄們都補足了。我向來凡事謹守，後來也必謹守，總不至於累着你們。"
+    },
+    {
+      "id": "2CO.11.10",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 10,
+      "reference": "哥林多後書 11:10",
+      "text": "既有基督的誠實在我裏面，就無人能在亞該亞一帶地方阻擋我這自誇。"
+    }
+  ],
+  "planSource": "https://www.duranno.tw/livinglife/index.php/daily",
+  "translation": "和合本（繁體、公版）",
+  "textSource": "https://raw.githubusercontent.com/seven1m/open-bibles/df3d5958933e0e1a62495fe95527b5949bb04a9f/chi-cuv.usfx.xml",
+  "licenseSource": "https://github.com/seven1m/open-bibles/blob/master/README.md"
+}
