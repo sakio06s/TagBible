@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-10",
+  "reference": "哥林多後書10:12-18",
+  "title": "今日經文",
+  "verses": [
+    {
+      "id": "2CO.10.12",
+      "book": "哥林多後書",
+      "chapter": 10,
+      "verse": 12,
+      "reference": "哥林多後書 10:12",
+      "text": "因為我們不敢將自己和那自薦的人同列相比。他們用自己度量自己，用自己比較自己，乃是不通達的。"
+    },
+    {
+      "id": "2CO.10.13",
+      "book": "哥林多後書",
+      "chapter": 10,
+      "verse": 13,
+      "reference": "哥林多後書 10:13",
+      "text": "我們不願意分外誇口，只要照神所量給我們的界限搆到你們那裏。"
+    },
+    {
+      "id": "2CO.10.14",
+      "book": "哥林多後書",
+      "chapter": 10,
+      "verse": 14,
+      "reference": "哥林多後書 10:14",
+      "text": "我們並非過了自己的界限，好像搆不到你們那裏；因為我們早到你們那裏，傳了基督的福音。"
+    },
+    {
+      "id": "2CO.10.15",
+      "book": "哥林多後書",
+      "chapter": 10,
+      "verse": 15,
+      "reference": "哥林多後書 10:15",
+      "text": "我們不仗着別人所勞碌的，分外誇口；但指望你們信心增長的時候，所量給我們的界限，就可以因着你們更加開展，"
+    },
+    {
+      "id": "2CO.10.16",
+      "book": "哥林多後書",
+      "chapter": 10,
+      "verse": 16,
+      "reference": "哥林多後書 10:16",
+      "text": "得以將福音傳到你們以外的地方；並不是在別人界限之內，藉着他現成的事誇口。"
+    },
+    {
+      "id": "2CO.10.17",
+      "book": "哥林多後書",
+      "chapter": 10,
+      "verse": 17,
+      "reference": "哥林多後書 10:17",
+      "text": "但誇口的，當指着主誇口。"
+    },
+    {
+      "id": "2CO.10.18",
+      "book": "哥林多後書",
+      "chapter": 10,
+      "verse": 18,
+      "reference": "哥林多後書 10:18",
+      "text": "因為蒙悅納的，不是自己稱許的，乃是主所稱許的。"
+    }
+  ],
+  "planSource": "https://www.duranno.tw/livinglife/index.php/daily",
+  "translation": "和合本（繁體、公版）",
+  "textSource": "https://raw.githubusercontent.com/seven1m/open-bibles/df3d5958933e0e1a62495fe95527b5949bb04a9f/chi-cuv.usfx.xml",
+  "licenseSource": "https://github.com/seven1m/open-bibles/blob/master/README.md"
+}
