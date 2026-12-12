@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-12",
+  "reference": "哥林多後書11:11-21",
+  "title": "今日經文",
+  "verses": [
+    {
+      "id": "2CO.11.11",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 11,
+      "reference": "哥林多後書 11:11",
+      "text": "為甚麼呢？是因我不愛你們麼？這有神知道。"
+    },
+    {
+      "id": "2CO.11.12",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 12,
+      "reference": "哥林多後書 11:12",
+      "text": "我現在所作的，後來還要作，為要斷絕那些尋機會人的機會，使他們在所誇的事上也不過與我們一樣。"
+    },
+    {
+      "id": "2CO.11.13",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 13,
+      "reference": "哥林多後書 11:13",
+      "text": "那等人是假使徒，行事詭詐，裝作基督使徒的模樣。"
+    },
+    {
+      "id": "2CO.11.14",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 14,
+      "reference": "哥林多後書 11:14",
+      "text": "這也不足為怪，因為連撒但也裝作光明的天使。"
+    },
+    {
+      "id": "2CO.11.15",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 15,
+      "reference": "哥林多後書 11:15",
+      "text": "所以他的差役，若裝作仁義的差役，也不算希奇。他們的結局必然照着他們的行為。"
+    },
+    {
+      "id": "2CO.11.16",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 16,
+      "reference": "哥林多後書 11:16",
+      "text": "我再說，人不可把我看作愚妄的。縱然如此，也要把我當作愚妄人接納，叫我可以略略自誇。"
+    },
+    {
+      "id": "2CO.11.17",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 17,
+      "reference": "哥林多後書 11:17",
+      "text": "我說的話不是奉主命說的，乃是像愚妄人放膽自誇；"
+    },
+    {
+      "id": "2CO.11.18",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 18,
+      "reference": "哥林多後書 11:18",
+      "text": "既有好些人憑着血氣自誇，我也要自誇了。"
+    },
+    {
+      "id": "2CO.11.19",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 19,
+      "reference": "哥林多後書 11:19",
+      "text": "你們既是精明人，就能甘心忍耐愚妄人。"
+    },
+    {
+      "id": "2CO.11.20",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 20,
+      "reference": "哥林多後書 11:20",
+      "text": "假若有人強你們作奴僕，或侵吞你們，或擄掠你們，或侮慢你們，或打你們的臉，你們都能忍耐他。"
+    },
+    {
+      "id": "2CO.11.21",
+      "book": "哥林多後書",
+      "chapter": 11,
+      "verse": 21,
+      "reference": "哥林多後書 11:21",
+      "text": "我說這話是羞辱自己，好像我們從前是軟弱的。然而，人在何事上勇敢，（我說句愚妄話），我也勇敢。"
+    }
+  ],
+  "planSource": "https://www.duranno.tw/livinglife/index.php/daily",
+  "translation": "和合本（繁體、公版）",
+  "textSource": "https://raw.githubusercontent.com/seven1m/open-bibles/df3d5958933e0e1a62495fe95527b5949bb04a9f/chi-cuv.usfx.xml",
+  "licenseSource": "https://github.com/seven1m/open-bibles/blob/master/README.md"
+}
