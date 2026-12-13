@@ -18,3 +18,5 @@ PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 PLAYWRIGHT_BROWSERS_PATH=/workspace
 Set `PREVIEW_ORIGIN` to render the actual Vercel preview assets. The screenshot script substitutes a synthetic test account and achievement responses only; it does not write to Supabase. Screenshots use a mobile browser viewport, not physical device captures. Home shows a 6/10 fixture; detail shows an earned 10/10 fixture. Both use the existing server-response structure. Screenshots are generated at 320, 390 and 430 pixels wide and 1000 pixels high.
 
 Original design-board comparison requires the original image file or a downloadable source URL. Do not label a recreated board as the user's original.
+
+Verified on Vercel preview `tagbible-7ofx48ehj-shane-lin.vercel.app` (a7f89eb): 320/390/430 px home and medal detail in both themes, loaded background images, no horizontal overflow or page errors. Existing achievement UI and annotations passed Chromium and WebKit. Config, core, database files and selected medal match main exactly.
