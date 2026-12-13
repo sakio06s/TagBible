@@ -15,7 +15,7 @@ for(const width of [320,390,430])for(const theme of ['light','dark']){
  assert(await p.locator('.app').evaluate(e=>e.scrollWidth<=e.clientWidth));
  const bg=await p.locator('.head').evaluate(e=>getComputedStyle(e).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1]);
  assert(await p.evaluate(src=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(true);i.onerror=()=>resolve(false);i.src=src}),bg),'village image loaded');
- assert.equal(await p.locator('#reading #limitedMission,#limitedHome,#christmasHero').count(),0,'no hero or task in reading layout');
+ assert.equal(await p.locator('#reading #limitedMission,#limitedHome,#christmasHero').count(),0,'no hero or task in reading layout');assert.equal(await p.locator('#reading').evaluate(e=>getComputedStyle(e,':before').content),'none','no repeated village watermark');assert(!(await p.locator('#reading').evaluate(e=>getComputedStyle(e,':after').backgroundImage)).includes('header-'),'only small ornaments behind reading');
  assert.equal(await p.locator('.head').evaluate(e=>e.getBoundingClientRect().height),94.5);
  const geometry=await p.locator('#reading').evaluate(e=>{const top=e.getBoundingClientRect().top;return [...e.children].filter(n=>n.getClientRects().length).map(n=>({tag:n.tagName,id:n.id,y:n.getBoundingClientRect().top-top,h:n.getBoundingClientRect().height,font:getComputedStyle(n).fontSize}))});
  await p.evaluate(()=>delete document.documentElement.dataset.season);const baseline=await p.locator('#reading').evaluate(e=>{const top=e.getBoundingClientRect().top;return [...e.children].filter(n=>n.getClientRects().length).map(n=>({tag:n.tagName,id:n.id,y:n.getBoundingClientRect().top-top,h:n.getBoundingClientRect().height,font:getComputedStyle(n).fontSize}))});assert.deepEqual(geometry,baseline,'reading arrangement matches nonseasonal layout exactly');await p.evaluate(()=>TagBibleLimitedUI.tick());
@@ -23,6 +23,11 @@ for(const width of [320,390,430])for(const theme of ['light','dark']){
  await p.screenshot({path:path.join(out,`home-${theme}-${width}.png`)});
  await p.locator('[data-tab=achievements]').click();assert.equal(await p.locator('#achievementBody>section').first().getAttribute('id'),'limitedMission');await p.screenshot({path:path.join(out,`mission-${theme}-${width}.png`)});await p.locator('[data-tab=reading]').click();
 }
+await p.setViewportSize({width:390,height:1000});
+for(const theme of ['light','dark'])for(const tab of ['group','history','profile']){
+ await p.evaluate(t=>{state.theme=t;applyTheme()},theme);await p.locator('[data-tab="'+tab+'"]').click();await p.waitForTimeout(150);assert(await p.locator('.app').evaluate(e=>e.scrollWidth<=e.clientWidth));await p.screenshot({path:path.join(out,`${tab}-${theme}-390.png`)});
+}
+await p.locator('[data-tab=reading]').click();
 progress=10;awards.push({id:badge,unlockedAt:'2026-12-22T04:00:00Z',historical:false});serverNow='2026-12-22T12:00:00+08:00';await p.evaluate(()=>TagBibleAchievements.refresh());
 for(const width of [320,390,430])for(const theme of ['light','dark']){
  await p.setViewportSize({width,height:1000});await p.evaluate(t=>{state.theme=t;applyTheme()},theme);await p.evaluate(id=>TagBibleAchievements.openLimited(id),badge);await p.locator('#achievementDetail').waitFor({state:'visible'});await p.waitForTimeout(150);

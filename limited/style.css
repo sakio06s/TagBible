@@ -42,10 +42,11 @@
 [data-season="christmas-2026"][data-theme="dark"] .head{background-image:url('/assets/christmas/header-dark.webp');background-color:#103c2b}
 /* Decorative layers never participate in layout or intercept text selection. */
 [data-season="christmas-2026"] #reading{position:relative;isolation:isolate}
-[data-season="christmas-2026"] #reading:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:url('/assets/christmas/header-light.webp') center 110px/100% auto repeat-y;opacity:.065}
-[data-season="christmas-2026"] #reading:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-image:url('/assets/christmas/edge-ornaments.svg'),url('/assets/christmas/edge-ornaments.svg');background-size:24px 500px;background-position:left top,right 220px;background-repeat:repeat-y;opacity:.22}
-[data-season="christmas-2026"][data-theme="dark"] #reading:before{background-image:url('/assets/christmas/header-dark.webp');opacity:.08}
-[data-season="christmas-2026"][data-theme="dark"] #reading:after{opacity:.25}
+/* No village watermark in the reading surface. Twelve small motifs vary in scale,
+   rotation and spacing, with independent left/right compositions. */
+[data-season="christmas-2026"] #reading:before{content:none}
+[data-season="christmas-2026"] #reading:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-image:url('/assets/christmas/ornaments-left.svg'),url('/assets/christmas/ornaments-right.svg');background-size:34px 1275px,32px 1200px;background-position:left 7px,right -39px;background-repeat:repeat-y;opacity:.23}
+[data-season="christmas-2026"][data-theme="dark"] #reading:after{opacity:.27}
 [data-season="christmas-2026"] .navbar button{min-height:52px;justify-content:flex-start;gap:5px;line-height:16px;padding-top:2px;padding-bottom:2px}
 [data-season="christmas-2026"] .navbar .ico{width:28px;height:28px;display:inline-grid;place-items:center;line-height:28px;font-size:0;flex:none}
 .christmas-nav-icon{display:block;filter:drop-shadow(0 1px 1px #73521b25)}
