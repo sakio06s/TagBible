@@ -1,22 +1,29 @@
-# Christmas 2026 illustrated preview
+# Christmas 2026 visual preview — revision 2
 
-Preview branch only. Do not promote or merge until the visual review is approved.
+Preview only. Do not merge or promote until the user approves.
 
-- Two wordless snow-village illustrations, same scene and focal point for light/dark themes.
-- WebP assets: 348 KB light / 393 KB dark; only the selected theme is requested while the event is active.
-- Responsive hero above the home activity card. Existing live header, navigation and reading controls remain interactive.
-- Gold-edged enamel activity card, larger progress track, featured limited collection, medal detail and unlock treatment.
-- Selected wreath medal is unchanged. No changes to config, core rules, server, migration or normal checkin behavior.
+## Current presentation
 
-Verification:
+- Reading-page DOM, padding, text sizes, line heights and arrangement remain unchanged.
+- Removed the large reading-page hero and homepage progress card.
+- Only the existing live header uses the new soft illustrated village; its seasonal height is 94.5px, 50% above the original 63px.
+- Low-contrast reading watermark and edge holly/bell ornaments are noninteractive pseudo-elements.
+- Progress card is the first block in achievementBody, above the weekly group task. Both light/dark modes use the same red/gold/evergreen design.
+- First event introduction has no progress bar and uses the selected wreath medal. Its viewed flag uses the existing synced personal seenActivity record, without a new table. It waits for account/achievement sync and avoids active inputs, selections and dialogs. The flag follows normal personal sync; simultaneous first opens on offline devices are not an atomic server claim.
+- Original navigation text, badge IDs and actions remain intact. Seasonal SVG snowman/tree/candy cane/stocking/Bethlehem star artwork is added and removed at the existing event boundaries.
 
-```
-PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 PLAYWRIGHT_BROWSERS_PATH=/workspace/work/browsers node tests/limited-ui.cjs
-PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 PLAYWRIGHT_BROWSERS_PATH=/workspace/work/browsers node tests/christmas-visual-preview.cjs
-```
+## Backup and restoration
 
-Set `PREVIEW_ORIGIN` to render the actual Vercel preview assets. The screenshot script substitutes a synthetic test account and achievement responses only; it does not write to Supabase. Screenshots use a mobile browser viewport, not physical device captures. Home shows a 6/10 fixture; detail shows an earned 10/10 fixture. Both use the existing server-response structure. Screenshots are generated at 320, 390 and 430 pixels wide and 1000 pixels high.
+Original interface snapshot: `backups/christmas-2026/original-interface.zip`, exact original files from commit `0839cff`. File SHA-256 values are in the adjacent manifest.json. This backup contains public interface/configuration files only, no secret keys or user data.
 
-Original design-board comparison requires the original image file or a downloadable source URL. Do not label a recreated board as the user's original.
+The event layer never overwrites saved light/dark/system preferences. At the existing configured close time, the season attribute, task card, intro and seasonal nav SVGs are removed. The original 63px header, original nav symbols, background and layout apply automatically. Historical earned medals remain in the collection.
 
-Verified on Vercel preview `tagbible-7ofx48ehj-shane-lin.vercel.app` (a7f89eb): 320/390/430 px home and medal detail in both themes, loaded background images, no horizontal overflow or page errors. Existing achievement UI and annotations passed Chromium and WebKit. Config, core, database files and selected medal match main exactly.
+No checkin rules, dates, server endpoints, migrations, databases or selected medal artwork were changed. Personal user content is not deleted or reset.
+
+## Verification
+
+`tests/christmas-visual-preview.cjs`: introduction once after refresh, viewed flag persistence, no homepage hero/task, identical visible reading-child geometry with/without seasonal styles, header exactly +50%, aligned nav icons, task first in achievements, image loading and no overflow at 320/390/430px, both themes, details/collection/unlock, end-of-event restoration.
+
+`tests/limited-ui.cjs`: Chromium + WebKit automatic boundaries, theme preferences, progress, privacy, once-only merged unlocks and permanent archive.
+
+Preview screenshot script substitutes synthetic account/RPC/scripture fixtures only. It does not write to Supabase. Set PREVIEW_ORIGIN/PREVIEW_SHARE for screenshots of deployed assets; PREVIEW_IGNORE_CERT=1 is an isolated runner option for this environment's proxy certificate. Captures use mobile browser viewports, not physical device photos.

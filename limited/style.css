@@ -4,9 +4,6 @@
 [data-season="christmas-2026"] body{background:#e9eedf}[data-season="christmas-2026"][data-theme="dark"] body{background:#132a29}
 [data-season="christmas-2026"] .head,[data-season="christmas-2026"] .navbar{background:var(--bg);border-color:var(--line)}
 [data-season="christmas-2026"] .head{border-bottom-color:#b58b3d40;box-shadow:0 2px 18px #5a492815}
-.christmas-hero{height:clamp(195px,59vw,265px);margin:-25px -22px 0;background:#e8eee2 url('/assets/christmas/snow-village-light.webp') 56% 50%/cover no-repeat;position:relative;isolation:isolate}
-.christmas-hero:after{content:"";position:absolute;inset:auto 0 0;height:35px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
-[data-theme="dark"] .christmas-hero{background-image:url('/assets/christmas/snow-village-dark.webp');background-color:#12352f}
 .limited-home{--event-muted:#f3ddbe;position:relative;isolation:isolate;overflow:hidden;margin:-10px 0 24px;padding:18px;border:1px solid #d9b476;border-radius:20px;color:#fff4dd;background:radial-gradient(ellipse at 92% 10%,#f0c16c38,transparent 62%),linear-gradient(125deg,#793c34,#a65341 60%,#713a32);box-shadow:inset 0 0 0 3px #ffefbf15,inset 0 1px 0 #fff1be90,0 9px 22px #694b2522}
 .limited-home:before{content:"";position:absolute;inset:5px;border:1px solid #f2d6a13d;border-radius:15px;pointer-events:none;z-index:-1}
 .limited-home-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -19,7 +16,9 @@
 .limited-cutoff{font-size:10px;line-height:1.65;margin:7px 0 12px;color:var(--event-muted)}
 .limited-home .btn.alt{display:flex;align-items:center;justify-content:center;gap:14px;min-height:39px;padding:9px 13px;border:1px solid #e2c28c;color:#31583e;background:linear-gradient(#fffae9,#eee3c9);box-shadow:inset 0 1px 0 #fff,0 2px 5px #351d1920;font-size:12px}.limited-home .btn span{font-size:21px;line-height:16px}
 .limited-locked .achievement-medal{filter:grayscale(1) drop-shadow(0 5px 8px #1c211c50);opacity:.8}
-[data-theme="dark"] .limited-home{background:radial-gradient(ellipse at 88% 9%,#d1ab5535,transparent 65%),linear-gradient(125deg,#254d41,#193e36 65%,#19352e);border-color:#c5a768;box-shadow:inset 0 0 0 3px #f3d58f12,inset 0 1px 0 #ffebba65,0 9px 25px #08181370}
+/* Both themes keep the same Christmas red, gold and evergreen palette. */
+[data-theme="dark"] .limited-home{background:radial-gradient(ellipse at 92% 10%,#f0c16c38,transparent 62%),linear-gradient(125deg,#793c34,#a65341 60%,#713a32);border-color:#d9b476;box-shadow:inset 0 0 0 3px #ffefbf15,inset 0 1px 0 #fff1be90,0 9px 22px #08181370}
+.limited-home{margin:0 0 24px}.limited-home .btn.alt{background:linear-gradient(#507a53,#315e42);border-color:#d2b270;color:#fff3d4;box-shadow:inset 0 1px 0 #b8cca34d,0 2px 5px #351d1920}
 /* Same collectible language across collection, detail and unlock. */
 .limited-collection{scroll-margin-top:12px;margin-top:25px;padding-top:15px;border-top:1px solid #b58b3d65}.limited-collection .achievement-grid{grid-template-columns:1fr;padding-top:4px}
 .limited-item{position:relative;padding:18px;border:1px solid #bc985b9c;border-radius:19px;background:radial-gradient(ellipse at 50% 12%,#efd49055,transparent 65%),linear-gradient(145deg,#fffdf4,#ede7d7);box-shadow:inset 0 0 0 4px #fff8e580,0 5px 17px #62503312;text-align:center;min-width:0;color:#263e33}
@@ -37,3 +36,30 @@
 @media(max-width:350px){.limited-home{padding:15px}.limited-home-content{gap:9px}.limited-home .achievement-medal{width:69px;height:69px}.limited-home-content>div:first-child{flex-basis:69px}.limited-home-content h3{font-size:19px}.limited-home-content p{font-size:11px}.theme-options{flex-wrap:wrap}.theme-choice{font-size:12px}}
 /* Preserve existing reading annotation colors. */
 [data-season="christmas-2026"]:not([data-theme="dark"]) .hyellow,[data-season="christmas-2026"]:not([data-theme="dark"]) .hgreen,[data-season="christmas-2026"]:not([data-theme="dark"]) .hpink{color:#2d3931}
+
+/* Header art stays in the original header, exactly 50% taller during the event. */
+[data-season="christmas-2026"] .head{height:94.5px;flex-basis:94.5px;align-items:flex-start;padding-top:12px;background:#fff6e5 url('/assets/christmas/header-light.webp') center bottom/100% auto no-repeat;backdrop-filter:none}
+[data-season="christmas-2026"][data-theme="dark"] .head{background-image:url('/assets/christmas/header-dark.webp');background-color:#103c2b}
+/* Decorative layers never participate in layout or intercept text selection. */
+[data-season="christmas-2026"] #reading{position:relative;isolation:isolate}
+[data-season="christmas-2026"] #reading:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:url('/assets/christmas/header-light.webp') center 110px/100% auto repeat-y;opacity:.065}
+[data-season="christmas-2026"] #reading:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background-image:url('/assets/christmas/edge-ornaments.svg'),url('/assets/christmas/edge-ornaments.svg');background-size:24px 500px;background-position:left top,right 220px;background-repeat:repeat-y;opacity:.22}
+[data-season="christmas-2026"][data-theme="dark"] #reading:before{background-image:url('/assets/christmas/header-dark.webp');opacity:.08}
+[data-season="christmas-2026"][data-theme="dark"] #reading:after{opacity:.25}
+[data-season="christmas-2026"] .navbar button{min-height:52px;justify-content:flex-start;gap:5px;line-height:16px;padding-top:2px;padding-bottom:2px}
+[data-season="christmas-2026"] .navbar .ico{width:28px;height:28px;display:inline-grid;place-items:center;line-height:28px;font-size:0;flex:none}
+.christmas-nav-icon{display:block;filter:drop-shadow(0 1px 1px #73521b25)}
+[data-season="christmas-2026"] .navbar .notification-badge{font-size:9px;line-height:16px}
+/* Introduction explains the event; only the achievement-page task card shows progress. */
+.limited-intro .modal{position:relative;text-align:center;border:1px solid #c8a266;background:radial-gradient(ellipse at 50% 12%,#ead79d70,transparent 57%),linear-gradient(145deg,#fffdf3,#edeedc);box-shadow:inset 0 0 0 4px #fff7de90,0 24px 70px #0005;color:#294332;padding:24px 20px}
+.limited-intro-close{position:absolute;right:10px;top:8px;color:inherit;z-index:1}
+.limited-intro-art .achievement-medal{width:150px;height:150px;filter:drop-shadow(0 5px 10px #c39b4c55)}
+.limited-intro h2{font-size:25px;line-height:1.4;margin:10px 0 12px}
+.limited-intro-condition{font-size:17px;font-weight:600;line-height:1.7;margin:18px 0}
+.limited-intro-dates{display:flex;align-items:center;justify-content:center;gap:14px;border-top:1px solid #c8a26650;border-bottom:1px solid #c8a26650;padding:16px 0;font-size:12px;text-align:left}
+.limited-intro-dates>span{font-size:30px;color:#b18742}.limited-intro-dates strong{display:block;font-size:17px;margin-top:4px}
+.limited-intro .limited-cutoff{color:#56634e;font-size:11px;margin:16px 0}
+.limited-intro .btn{font-size:12px}
+[data-theme="dark"] .limited-intro .modal{background:radial-gradient(ellipse at 50% 12%,#d8ad5535,transparent 60%),linear-gradient(145deg,#294a3c,#19372e);color:#f5edd6;box-shadow:inset 0 0 0 4px #f7dda111,0 24px 70px #0005}
+[data-theme="dark"] .limited-intro .limited-cutoff{color:#c9cfb9}
+@media(max-width:350px){.limited-intro .modal{padding:20px 16px}.limited-intro-art .achievement-medal{width:125px;height:125px}.limited-intro h2{font-size:23px}.limited-intro-condition{font-size:15px}}
