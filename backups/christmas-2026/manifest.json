@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "0839cff",
+  "sha256": {
+    "index.html": "6cda8ab3ccec4d95b07a3fcbbe342407a7bc548ad2eafc09f64375368a3a62ff",
+    "limited/config.js": "9012a4fb0408b3c3b9a14bb517d435e15e8439b6c3651a51496df2263c90aeea",
+    "limited/core.js": "5ad4ecf3aeee06d5f97fc7f12dec729870984ec2b7bcd91a6775676fea6b4ce9",
+    "limited/ui.js": "5dcd2aa72a354f4bcbebc6558ef3d2c3e484bdeaa23e0a2e098e225c585f36fe",
+    "limited/style.css": "a14de4d4dd34429924d369b3c65c7715c6b3c817a2c1a516f2a662cb26091074",
+    "achievements/ui.js": "2b6b6d700030f6aaed829c31824f88c428c093608c0b250ec12bb90429977f8b",
+    "achievements/style.css": "f11139e4a96a395ac8be311f505c5802a2968923fa4c24ba0bc0832b1eebc9c6",
+    "manifest.webmanifest": "7c78c9956ddc5356d5d024d00421386fbbde324987234fe6e81a8af11344651f"
+  }
+}

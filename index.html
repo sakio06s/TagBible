@@ -260,6 +260,7 @@ window.EyeBibleApp={
  clearGroupDraft:reason=>{if(reason==='initial')return;window.dispatchEvent(new Event('tagbible-export-invalidate'));closeTextEditor(true);closeGroupPost(false);$('groupPostInput').value='';if(reason!=='account'&&modalContext&&$('privateCheck').checked){modalContext.groupId=null;return}closeModal();$('noteInput').value='';$('privateCheck').checked=false;dismissTools()},
  showSharedReading:(reading,verse)=>{if(!validateReading(reading)){notice('這則分享沒有有效的經文快照');return}let key=Object.keys(state.readings).find(k=>sameReading(state.readings[k],reading));if(!key){key='shared-'+reading.date+'-'+crypto.randomUUID();state.readings[key]=JSON.parse(JSON.stringify(reading))}setHistoryReadingIntent(reading.date);activateReading(state.readings[key],key);save();tab('reading');if(verse)setTimeout(()=>$('verse-'+verse)?.scrollIntoView({block:'center',behavior:'smooth'}),30)},
  getState:()=>JSON.parse(JSON.stringify(state)),
+ markActivitySeen:id=>{state.seenActivity??={};state.seenActivity['limited-intro:'+id]=true;save()},
  canApply:()=>!auxiliaryModalOpen()&&!modalContext&&!selection&&!document.activeElement?.matches('input,textarea,select'),
  listen:callback=>{localChangeListener=callback},
  onReset:callback=>{localResetListener=callback},
