@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-14",
+  "reference": "哥林多後書12:1-10",
+  "title": "今日經文",
+  "verses": [
+    {
+      "id": "2CO.12.1",
+      "book": "哥林多後書",
+      "chapter": 12,
+      "verse": 1,
+      "reference": "哥林多後書 12:1",
+      "text": "我自誇固然無益，但我是不得已的。如今我要說到主的顯現和啟示。"
+    },
+    {
+      "id": "2CO.12.2",
+      "book": "哥林多後書",
+      "chapter": 12,
+      "verse": 2,
+      "reference": "哥林多後書 12:2",
+      "text": "我認得一個在基督裏的人，他前十四年被提到第三層天上去；（或在身內，我不知道；或在身外，我也不知道；只有神知道。）"
+    },
+    {
+      "id": "2CO.12.3",
+      "book": "哥林多後書",
+      "chapter": 12,
+      "verse": 3,
+      "reference": "哥林多後書 12:3",
+      "text": "我認得這人；（或在身內，或在身外，我都不知道，只有神知道。）"
+    },
+    {
+      "id": "2CO.12.4",
+      "book": "哥林多後書",
+      "chapter": 12,
+      "verse": 4,
+      "reference": "哥林多後書 12:4",
+      "text": "他被提到樂園裏，聽見隱秘的言語，是人不可說的。"
+    },
+    {
+      "id": "2CO.12.5",
+      "book": "哥林多後書",
+      "chapter": 12,
+      "verse": 5,
+      "reference": "哥林多後書 12:5",
+      "text": "為這人，我要誇口；但是為我自己，除了我的軟弱以外，我並不誇口。"
+    },
+    {
+      "id": "2CO.12.6",
+      "book": "哥林多後書",
+      "chapter": 12,
+      "verse": 6,
+      "reference": "哥林多後書 12:6",
+      "text": "我就是願意誇口也不算狂，因為我必說實話；只是我禁止不說，恐怕有人把我看高了，過於他在我身上所看見所聽見的。"
+    },
+    {
+      "id": "2CO.12.7",
+      "book": "哥林多後書",
+      "chapter": 12,
+      "verse": 7,
+      "reference": "哥林多後書 12:7",
+      "text": "又恐怕我因所得的啟示甚大，就過於自高，所以有一根刺加在我肉體上，就是撒但的差役要攻擊我，免得我過於自高。"
+    },
+    {
+      "id": "2CO.12.8",
+      "book": "哥林多後書",
+      "chapter": 12,
+      "verse": 8,
+      "reference": "哥林多後書 12:8",
+      "text": "為這事，我三次求過主，叫這刺離開我。"
+    },
+    {
+      "id": "2CO.12.9",
+      "book": "哥林多後書",
+      "chapter": 12,
+      "verse": 9,
+      "reference": "哥林多後書 12:9",
+      "text": "他對我說：「我的恩典彀你用的，因為我的能力是在人的軟弱上顯得完全。」所以，我更喜歡誇自己的軟弱，好叫基督的能力覆庇我。"
+    },
+    {
+      "id": "2CO.12.10",
+      "book": "哥林多後書",
+      "chapter": 12,
+      "verse": 10,
+      "reference": "哥林多後書 12:10",
+      "text": "我為基督的緣故，就以軟弱、凌辱、急難、逼迫、困苦為可喜樂的；因我甚麼時候軟弱，甚麼時候就剛強了。"
+    }
+  ],
+  "planSource": "https://www.duranno.tw/livinglife/index.php/daily",
+  "translation": "和合本（繁體、公版）",
+  "textSource": "https://raw.githubusercontent.com/seven1m/open-bibles/df3d5958933e0e1a62495fe95527b5949bb04a9f/chi-cuv.usfx.xml",
+  "licenseSource": "https://github.com/seven1m/open-bibles/blob/master/README.md"
+}
