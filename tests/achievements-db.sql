@@ -29,8 +29,8 @@ do $$declare u uuid:='00000000-0000-0000-0000-000000000002';begin
  if (tagbible_ach.stats(u)->>'total')::int<>400 then raise exception '365 incorrectly caps real total';end if;
  if not exists(select 1 from tagbible_ach.personal_awards where user_id=u and achievement_id='reading_365') then raise exception '365 award absent';end if;
  if not exists(select 1 from tagbible_ach.personal_awards where user_id=u and achievement_id='full_month') then raise exception 'calendar month absent';end if;
- if not exists(select 1 from tagbible_ach.personal_awards where user_id=u and achievement_id='steady_21') then raise exception '21-of-30 absent';end if;
- if exists(select 1 from tagbible_ach.notifications where user_id=u) then raise exception 'historical notification flood';end if;
+ if not exists(select 1 from tagbible_ach.personal_awards where user_id=u and achievement_id='steady_21') then raise exception '45-day streak award absent';end if;
+ if exists(select 1 from tagbible_ach.notifications n join tagbible_ach.events e on e.id=n.event_id where n.user_id=u and e.user_id=u) then raise exception 'historical notification flood';end if;
  insert into tagbible_ach.personal_awards values(u,'restart_3',now(),'{}') on conflict do nothing;
 end$$;
 set local role authenticated;

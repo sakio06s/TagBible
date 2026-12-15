@@ -17,6 +17,8 @@ alter table tagbible_ach.contributions alter column credited_at set not null;
 create table if not exists tagbible_ach.weeks(group_id uuid references public.eyebible_groups(id),week date,target_participants integer not null,target integer not null,completed integer not null default 0,achieved_at timestamptz,finalized_at timestamptz,primary key(group_id,week));
 create table if not exists tagbible_ach.participation(user_id uuid references auth.users(id) on delete cascade,week date,group_id uuid references public.eyebible_groups(id),qualifying integer not null,achieved_at timestamptz not null,primary key(user_id,week));
 create table if not exists tagbible_ach.personal_awards(user_id uuid references auth.users(id) on delete cascade,achievement_id text references tagbible_ach.config(id),unlocked_at timestamptz not null,metadata jsonb not null default '{}',primary key(user_id,achievement_id));
+-- Private, per-user backup and one-time eligibility boundary for revised badge rules.
+create table if not exists tagbible_ach.rule_resets(user_id uuid references auth.users(id) on delete cascade,achievement_id text references tagbible_ach.config(id),rule_version text,reset_at timestamptz not null,reading_cutoff date,award jsonb not null,post_reset_days date[] not null default '{}',events jsonb not null default '[]',notifications jsonb not null default '[]',primary key(user_id,achievement_id,rule_version));
 create table if not exists tagbible_ach.group_awards(group_id uuid references public.eyebible_groups(id),achievement_id text references tagbible_ach.config(id),unlocked_at timestamptz not null,metadata jsonb not null default '{}',primary key(group_id,achievement_id));
 create table if not exists tagbible_ach.halos(user_id uuid references auth.users(id) on delete cascade,level integer check(level between 1 and 10),first_at timestamptz not null,primary key(user_id,level));
 create table if not exists tagbible_ach.events(id uuid primary key default gen_random_uuid(),event_key text unique not null,kind text not null,user_id uuid references auth.users(id) on delete cascade,group_id uuid references public.eyebible_groups(id),created_at timestamptz not null default clock_timestamp(),data jsonb not null default '{}');
@@ -39,11 +41,29 @@ create or replace function tagbible_ach.reading_day(records jsonb,k text) return
   if p->>0='readings' and p->>1=k then return tagbible_ach.date(x.value->>'date');end if;
  end loop;return tagbible_ach.date(k);
 end$$;
+-- Exact consecutive dates. A recalled award needs a valid post-reset activation
+-- inside its qualifying run, so passive sync cannot immediately restore it.
+create or replace function tagbible_ach.steady_days(u uuid,p_reaward boolean default false) returns integer language sql stable security definer set search_path=pg_catalog,public as $$
+ with boundary as(select post_reset_days from tagbible_ach.rule_resets where user_id=u and achievement_id='steady_21' and rule_version='consecutive_45_v1'),
+ ordered as(select day,day-(row_number() over(order by day))::integer segment from tagbible_ach.readings where user_id=u and (personal or shared) and day<=tagbible_ach.today()),
+ runs as(select count(*) n,bool_or(day=any(coalesce((select post_reset_days from boundary),'{}'::date[]))) changed from ordered group by segment)
+ select coalesce(max(n),0)::integer from runs where not p_reaward or not exists(select 1 from boundary) or changed
+$$;
+create or replace function tagbible_ach.steady_activation() returns trigger language plpgsql security definer set search_path=pg_catalog,public as $$begin
+ if (new.personal or new.shared) and new.day<=tagbible_ach.today() then
+  if tg_op='INSERT' or not(old.personal or old.shared) then
+   update tagbible_ach.rule_resets set post_reset_days=array_append(post_reset_days,new.day)
+   where user_id=new.user_id and achievement_id='steady_21' and rule_version='consecutive_45_v1' and not(new.day=any(post_reset_days));
+  end if;
+ end if;return new;
+end$$;
+drop trigger if exists ach_steady_activation on tagbible_ach.readings;
+create trigger ach_steady_activation after insert or update of personal,shared on tagbible_ach.readings for each row execute function tagbible_ach.steady_activation();
 create or replace function tagbible_ach.stats(u uuid) returns jsonb language plpgsql stable security definer set search_path=pg_catalog,public as $$
 declare total integer;last_day date;streak integer:=0;longest integer:=0;level integer:=0;d date;run integer:=0;previous date;restart_run boolean:=false;steady integer:=0;begin
  select count(*),max(day) into total,last_day from tagbible_ach.readings where user_id=u and (personal or shared) and day<=tagbible_ach.today();
  for d in select day from tagbible_ach.readings where user_id=u and (personal or shared) and day<=tagbible_ach.today() order by day loop if previous is not null and d-previous>=8 then restart_run:=true;elsif d is distinct from previous+1 then restart_run:=false;end if;run:=case when d=previous+1 then run+1 else 1 end;longest:=greatest(longest,run);previous:=d;if d>=tagbible_ach.today()-3 then streak:=greatest(streak,run);end if;end loop;
- select coalesce(max(c),0) into steady from (select count(*) over(order by day range between interval '29 days' preceding and current row)c from tagbible_ach.readings where user_id=u and (personal or shared))x;
+ steady:=longest;
  select coalesce(max((definition->>'level')::integer),0) into level from tagbible_ach.config where definition->>'kind'='halo' and (definition->>'days')::integer<=streak;
  return jsonb_build_object('total',total,'last',last_day,'streak',streak,'longest',longest,'level',level,'participation',(select count(*) from tagbible_ach.participation where user_id=u),'metrics',jsonb_build_object('steady',steady,'restart',case when restart_run and last_day>=tagbible_ach.today()-3 then least(run,3) else 0 end,'month',(select count(*) from (select date_trunc('month',day)::date m,count(*) c from tagbible_ach.readings where user_id=u and (personal or shared) group by 1)x where c=extract(day from m+interval '1 month -1 day')),'highlight',(select count(*) from tagbible_ach.activity where user_id=u and kind='highlight'),'share',(select count(*) from tagbible_ach.activity where user_id=u and kind='share'),'reply',(select count(*) from tagbible_ach.activity where user_id=u and kind='reply')));
 end$$;
@@ -76,7 +96,7 @@ declare s jsonb;def record;metric integer;qual boolean;d date;prev date;run inte
   elsif def.b->>'kind'='member' then select count(*) into metric from tagbible_ach.participation where user_id=u;
   elsif def.b->>'metric' in ('highlight','share','reply') then select count(*) into metric from tagbible_ach.activity where user_id=u and kind=def.b->>'metric';
   elsif def.b->>'metric'='month' then select count(*) into metric from (select date_trunc('month',day)::date m,count(*) c from tagbible_ach.readings where user_id=u and (personal or shared) group by 1) x where c=extract(day from m+interval '1 month -1 day');
-  elsif def.b->>'metric'='steady' then select coalesce(max(c),0) into metric from (select count(*) over(order by day range between interval '29 days' preceding and current row)c from tagbible_ach.readings where user_id=u and (personal or shared))x;
+  elsif def.b->>'metric'='steady' then metric:=tagbible_ach.steady_days(u,true);
   elsif def.b->>'metric'='restart' then
    prev:=null;run:=0;restart:=false;
    for d in select day from tagbible_ach.readings where user_id=u and (personal or shared) order by day loop
