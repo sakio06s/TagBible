@@ -22,6 +22,6 @@ do $$begin
  if exists(select 1 from tagbible_ach.personal_awards where user_id='00000000-0000-0000-0000-000000000005' and achievement_id='steady_21') then raise exception '20 of 30 incorrectly qualifies';end if;
  insert into tagbible_ach.readings(user_id,day,personal) values('00000000-0000-0000-0000-000000000005',tagbible_ach.today(),true);
  perform tagbible_ach.recompute_user('00000000-0000-0000-0000-000000000005',true);
- if not exists(select 1 from tagbible_ach.personal_awards where user_id='00000000-0000-0000-0000-000000000005' and achievement_id='steady_21') then raise exception '21 of 30 not awarded';end if;
+ if exists(select 1 from tagbible_ach.personal_awards where user_id='00000000-0000-0000-0000-000000000005' and achievement_id='steady_21') then raise exception '21 of 30 still qualifies under new rule';end if;
 end$$;
 rollback;
