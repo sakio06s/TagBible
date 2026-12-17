@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "reference": "彌迦書1:8-16",
+  "title": "今日經文",
+  "verses": [
+    {
+      "id": "MIC.1.8",
+      "book": "彌迦書",
+      "chapter": 1,
+      "verse": 8,
+      "reference": "彌迦書 1:8",
+      "text": "先知說：因此我必大聲哀號，赤腳露體而行；又要呼號如野狗，哀鳴如鴕鳥。"
+    },
+    {
+      "id": "MIC.1.9",
+      "book": "彌迦書",
+      "chapter": 1,
+      "verse": 9,
+      "reference": "彌迦書 1:9",
+      "text": "因為撒瑪利亞的傷痕無法醫治，延及猶大和耶路撒冷我民的城門。"
+    },
+    {
+      "id": "MIC.1.10",
+      "book": "彌迦書",
+      "chapter": 1,
+      "verse": 10,
+      "reference": "彌迦書 1:10",
+      "text": "不要在迦特報告這事，總不要哭泣；我在伯亞弗拉滾於灰塵之中。"
+    },
+    {
+      "id": "MIC.1.11",
+      "book": "彌迦書",
+      "chapter": 1,
+      "verse": 11,
+      "reference": "彌迦書 1:11",
+      "text": "沙斐的居民哪，你們要赤身蒙羞過去。撒南的居民不敢出來。伯以薛人的哀哭使你們無處可站。"
+    },
+    {
+      "id": "MIC.1.12",
+      "book": "彌迦書",
+      "chapter": 1,
+      "verse": 12,
+      "reference": "彌迦書 1:12",
+      "text": "瑪律的居民心甚憂急，切望得好處，因為災禍從耶和華那裏臨到耶路撒冷的城門。"
+    },
+    {
+      "id": "MIC.1.13",
+      "book": "彌迦書",
+      "chapter": 1,
+      "verse": 13,
+      "reference": "彌迦書 1:13",
+      "text": "拉吉的居民哪，要用快馬套車；錫安民〔原文作女子〕的罪由你而起；以色列人的罪過在你那裏顯出。"
+    },
+    {
+      "id": "MIC.1.14",
+      "book": "彌迦書",
+      "chapter": 1,
+      "verse": 14,
+      "reference": "彌迦書 1:14",
+      "text": "猶大啊，你要將禮物送給摩利設迦特。亞革悉的眾族必用詭詐待以色列諸王。"
+    },
+    {
+      "id": "MIC.1.15",
+      "book": "彌迦書",
+      "chapter": 1,
+      "verse": 15,
+      "reference": "彌迦書 1:15",
+      "text": "瑪利沙的居民哪，我必使那奪取你的來到你這裏；以色列的尊貴人〔原文作榮耀〕必到亞杜蘭。"
+    },
+    {
+      "id": "MIC.1.16",
+      "book": "彌迦書",
+      "chapter": 1,
+      "verse": 16,
+      "reference": "彌迦書 1:16",
+      "text": "猶大啊，要為你所喜愛的兒女剪除你的頭髮，使頭光禿，要大大的光禿，如同禿鷹，因為他們都被擄去離開你。"
+    }
+  ],
+  "planSource": "https://www.duranno.tw/livinglife/index.php/daily",
+  "translation": "和合本（繁體、公版）",
+  "textSource": "https://raw.githubusercontent.com/seven1m/open-bibles/df3d5958933e0e1a62495fe95527b5949bb04a9f/chi-cuv.usfx.xml",
+  "licenseSource": "https://github.com/seven1m/open-bibles/blob/master/README.md"
+}
