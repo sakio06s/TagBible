@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "reference": "約翰一書4:9-15",
+  "title": "今日經文",
+  "verses": [
+    {
+      "id": "1JN.4.9",
+      "book": "約翰一書",
+      "chapter": 4,
+      "verse": 9,
+      "reference": "約翰一書 4:9",
+      "text": "神差他獨生子到世間來，使我們藉着他得生，神愛我們的心在此就顯明了。"
+    },
+    {
+      "id": "1JN.4.10",
+      "book": "約翰一書",
+      "chapter": 4,
+      "verse": 10,
+      "reference": "約翰一書 4:10",
+      "text": "不是我們愛神，乃是神愛我們，差他的兒子為我們的罪作了挽回祭，這就是愛了。"
+    },
+    {
+      "id": "1JN.4.11",
+      "book": "約翰一書",
+      "chapter": 4,
+      "verse": 11,
+      "reference": "約翰一書 4:11",
+      "text": "親愛的弟兄啊，神既是這樣愛我們，我們也當彼此相愛。"
+    },
+    {
+      "id": "1JN.4.12",
+      "book": "約翰一書",
+      "chapter": 4,
+      "verse": 12,
+      "reference": "約翰一書 4:12",
+      "text": "從來沒有人見過神，我們若彼此相愛，神就住在我們裏面，愛他的心在我們裏面得以完全了。"
+    },
+    {
+      "id": "1JN.4.13",
+      "book": "約翰一書",
+      "chapter": 4,
+      "verse": 13,
+      "reference": "約翰一書 4:13",
+      "text": "神將他的靈賜給我們，從此就知道我們是住在他裏面，他也住在我們裏面。"
+    },
+    {
+      "id": "1JN.4.14",
+      "book": "約翰一書",
+      "chapter": 4,
+      "verse": 14,
+      "reference": "約翰一書 4:14",
+      "text": "父差子作世人的救主；這是我們所看見且作見證的。"
+    },
+    {
+      "id": "1JN.4.15",
+      "book": "約翰一書",
+      "chapter": 4,
+      "verse": 15,
+      "reference": "約翰一書 4:15",
+      "text": "凡認耶穌為神兒子的，神就住在他裏面，他也住在神裏面。"
+    }
+  ],
+  "planSource": "https://www.duranno.tw/livinglife/index.php/daily",
+  "translation": "和合本（繁體、公版）",
+  "textSource": "https://raw.githubusercontent.com/seven1m/open-bibles/df3d5958933e0e1a62495fe95527b5949bb04a9f/chi-cuv.usfx.xml",
+  "licenseSource": "https://github.com/seven1m/open-bibles/blob/master/README.md"
+}
