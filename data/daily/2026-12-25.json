@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-25",
+  "reference": "約翰福音1:9-18",
+  "title": "今日經文",
+  "verses": [
+    {
+      "id": "JHN.1.9",
+      "book": "約翰福音",
+      "chapter": 1,
+      "verse": 9,
+      "reference": "約翰福音 1:9",
+      "text": "那光是真光，照亮一切生在世上的人。"
+    },
+    {
+      "id": "JHN.1.10",
+      "book": "約翰福音",
+      "chapter": 1,
+      "verse": 10,
+      "reference": "約翰福音 1:10",
+      "text": "他在世界，世界也是藉着他造的，世界卻不認識他。"
+    },
+    {
+      "id": "JHN.1.11",
+      "book": "約翰福音",
+      "chapter": 1,
+      "verse": 11,
+      "reference": "約翰福音 1:11",
+      "text": "他到自己的地方來，自己的人倒不接待他。"
+    },
+    {
+      "id": "JHN.1.12",
+      "book": "約翰福音",
+      "chapter": 1,
+      "verse": 12,
+      "reference": "約翰福音 1:12",
+      "text": "凡接待他的，就是信他名的人，他就賜他們權柄，作神的兒女。"
+    },
+    {
+      "id": "JHN.1.13",
+      "book": "約翰福音",
+      "chapter": 1,
+      "verse": 13,
+      "reference": "約翰福音 1:13",
+      "text": "這等人不是從血氣生的，不是從情慾生的，也不是從人意生的，乃是從神生的。"
+    },
+    {
+      "id": "JHN.1.14",
+      "book": "約翰福音",
+      "chapter": 1,
+      "verse": 14,
+      "reference": "約翰福音 1:14",
+      "text": "道成了肉身，住在我們中間，充充滿滿的有恩典有真理。我們也見過他的榮光，正是父獨生子的榮光。"
+    },
+    {
+      "id": "JHN.1.15",
+      "book": "約翰福音",
+      "chapter": 1,
+      "verse": 15,
+      "reference": "約翰福音 1:15",
+      "text": "約翰為他作見證，喊着說：「這就是我曾說：『那在我以後來的，反成了在我以前的，因他本來在我以前。』」"
+    },
+    {
+      "id": "JHN.1.16",
+      "book": "約翰福音",
+      "chapter": 1,
+      "verse": 16,
+      "reference": "約翰福音 1:16",
+      "text": "從他豐滿的恩典裏，我們都領受了，而且恩上加恩。"
+    },
+    {
+      "id": "JHN.1.17",
+      "book": "約翰福音",
+      "chapter": 1,
+      "verse": 17,
+      "reference": "約翰福音 1:17",
+      "text": "律法本是藉着摩西傳的；恩典和真理都是由耶穌基督來的。"
+    },
+    {
+      "id": "JHN.1.18",
+      "book": "約翰福音",
+      "chapter": 1,
+      "verse": 18,
+      "reference": "約翰福音 1:18",
+      "text": "從來沒有人看見神，只有在父懷裏的獨生子將他表明出來。"
+    }
+  ],
+  "planSource": "https://www.duranno.tw/livinglife/index.php/daily",
+  "translation": "和合本（繁體、公版）",
+  "textSource": "https://raw.githubusercontent.com/seven1m/open-bibles/df3d5958933e0e1a62495fe95527b5949bb04a9f/chi-cuv.usfx.xml",
+  "licenseSource": "https://github.com/seven1m/open-bibles/blob/master/README.md"
+}
