@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "reference": "彌迦書6:1-8",
+  "title": "今日經文",
+  "verses": [
+    {
+      "id": "MIC.6.1",
+      "book": "彌迦書",
+      "chapter": 6,
+      "verse": 1,
+      "reference": "彌迦書 6:1",
+      "text": "以色列人哪，當聽耶和華的話！要起來向山嶺爭辯，使岡陵聽你的話。"
+    },
+    {
+      "id": "MIC.6.2",
+      "book": "彌迦書",
+      "chapter": 6,
+      "verse": 2,
+      "reference": "彌迦書 6:2",
+      "text": "山嶺和地永久的根基阿，要聽耶和華爭辯的話！因為耶和華要與他的百姓爭辯，與以色列爭論。"
+    },
+    {
+      "id": "MIC.6.3",
+      "book": "彌迦書",
+      "chapter": 6,
+      "verse": 3,
+      "reference": "彌迦書 6:3",
+      "text": "我的百姓啊，我向你作了甚麼呢？我在甚麼事上使你厭煩？你可以對我證明。"
+    },
+    {
+      "id": "MIC.6.4",
+      "book": "彌迦書",
+      "chapter": 6,
+      "verse": 4,
+      "reference": "彌迦書 6:4",
+      "text": "我曾將你從埃及地領出來，從作奴僕之家救贖你；我也差遣摩西、亞倫，和米利暗在你前面行。"
+    },
+    {
+      "id": "MIC.6.5",
+      "book": "彌迦書",
+      "chapter": 6,
+      "verse": 5,
+      "reference": "彌迦書 6:5",
+      "text": "我的百姓阿，你們當追念摩押王巴勒所設的謀和比珥的兒子巴蘭回答他的話，並你們從什亭到吉甲所遇見的事，好使你們知道耶和華公義的作為。"
+    },
+    {
+      "id": "MIC.6.6",
+      "book": "彌迦書",
+      "chapter": 6,
+      "verse": 6,
+      "reference": "彌迦書 6:6",
+      "text": "我朝見耶和華，在至高神面前跪拜，當獻上甚麼呢？豈可獻一歲的牛犢為燔祭嗎？"
+    },
+    {
+      "id": "MIC.6.7",
+      "book": "彌迦書",
+      "chapter": 6,
+      "verse": 7,
+      "reference": "彌迦書 6:7",
+      "text": "耶和華豈喜悅千千的公羊，或是萬萬的油河嗎？我豈可為自己的罪過獻我的長子嗎？為心中的罪惡獻我身所生的嗎？"
+    },
+    {
+      "id": "MIC.6.8",
+      "book": "彌迦書",
+      "chapter": 6,
+      "verse": 8,
+      "reference": "彌迦書 6:8",
+      "text": "世人哪，耶和華已指示你何為善。他向你所要的是甚麼呢？只要你行公義，好憐憫，存謙卑的心，與你的神同行。"
+    }
+  ],
+  "planSource": "https://www.duranno.tw/livinglife/index.php/daily",
+  "translation": "和合本（繁體、公版）",
+  "textSource": "https://raw.githubusercontent.com/seven1m/open-bibles/df3d5958933e0e1a62495fe95527b5949bb04a9f/chi-cuv.usfx.xml",
+  "licenseSource": "https://github.com/seven1m/open-bibles/blob/master/README.md"
+}
