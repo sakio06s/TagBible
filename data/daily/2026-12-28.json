@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-28",
+  "reference": "彌迦書6:9-16",
+  "title": "今日經文",
+  "verses": [
+    {
+      "id": "MIC.6.9",
+      "book": "彌迦書",
+      "chapter": 6,
+      "verse": 9,
+      "reference": "彌迦書 6:9",
+      "text": "耶和華向這城呼叫，智慧人必敬畏他的名。你們當聽是誰派定刑杖的懲罰。"
+    },
+    {
+      "id": "MIC.6.10",
+      "book": "彌迦書",
+      "chapter": 6,
+      "verse": 10,
+      "reference": "彌迦書 6:10",
+      "text": "惡人家中不仍有非義之財和可惡的小升斗嗎？"
+    },
+    {
+      "id": "MIC.6.11",
+      "book": "彌迦書",
+      "chapter": 6,
+      "verse": 11,
+      "reference": "彌迦書 6:11",
+      "text": "我若用不公道的天平和囊中詭詐的法碼，豈可算為清潔呢？"
+    },
+    {
+      "id": "MIC.6.12",
+      "book": "彌迦書",
+      "chapter": 6,
+      "verse": 12,
+      "reference": "彌迦書 6:12",
+      "text": "城裏的富戶滿行強暴；其中的居民也說謊言，口中的舌頭是詭詐的。"
+    },
+    {
+      "id": "MIC.6.13",
+      "book": "彌迦書",
+      "chapter": 6,
+      "verse": 13,
+      "reference": "彌迦書 6:13",
+      "text": "因此，我擊打你，使你的傷痕甚重，使你因你的罪惡荒涼。"
+    },
+    {
+      "id": "MIC.6.14",
+      "book": "彌迦書",
+      "chapter": 6,
+      "verse": 14,
+      "reference": "彌迦書 6:14",
+      "text": "你要吃，卻吃不飽；你的虛弱必顯在你中間。你必挪去，卻不得救護；所救護的，我必交給刀劍。"
+    },
+    {
+      "id": "MIC.6.15",
+      "book": "彌迦書",
+      "chapter": 6,
+      "verse": 15,
+      "reference": "彌迦書 6:15",
+      "text": "你必撒種，卻不得收割；踹橄欖，卻不得油抹身；踹葡萄，卻不得酒喝。"
+    },
+    {
+      "id": "MIC.6.16",
+      "book": "彌迦書",
+      "chapter": 6,
+      "verse": 16,
+      "reference": "彌迦書 6:16",
+      "text": "因為你守暗利的惡規，行亞哈家一切所行的，順從他們的計謀；因此，我必使你荒涼，使你的居民令人嗤笑，你們也必擔當我民的羞辱。"
+    }
+  ],
+  "planSource": "https://www.duranno.tw/livinglife/index.php/daily",
+  "translation": "和合本（繁體、公版）",
+  "textSource": "https://raw.githubusercontent.com/seven1m/open-bibles/df3d5958933e0e1a62495fe95527b5949bb04a9f/chi-cuv.usfx.xml",
+  "licenseSource": "https://github.com/seven1m/open-bibles/blob/master/README.md"
+}
