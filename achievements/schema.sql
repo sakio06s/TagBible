@@ -20,7 +20,9 @@ create table if not exists tagbible_ach.personal_awards(user_id uuid references 
 -- Private, per-user backup and one-time eligibility boundary for revised badge rules.
 create table if not exists tagbible_ach.rule_resets(user_id uuid references auth.users(id) on delete cascade,achievement_id text references tagbible_ach.config(id),rule_version text,reset_at timestamptz not null,reading_cutoff date,award jsonb not null,post_reset_days date[] not null default '{}',events jsonb not null default '[]',notifications jsonb not null default '[]',primary key(user_id,achievement_id,rule_version));
 create table if not exists tagbible_ach.group_awards(group_id uuid references public.eyebible_groups(id),achievement_id text references tagbible_ach.config(id),unlocked_at timestamptz not null,metadata jsonb not null default '{}',primary key(group_id,achievement_id));
-create table if not exists tagbible_ach.halos(user_id uuid references auth.users(id) on delete cascade,level integer check(level between 1 and 10),first_at timestamptz not null,primary key(user_id,level));
+create table if not exists tagbible_ach.halos(user_id uuid references auth.users(id) on delete cascade,level integer check(level between 1 and 11),first_at timestamptz not null,primary key(user_id,level));
+alter table tagbible_ach.halos drop constraint if exists halos_level_check;
+alter table tagbible_ach.halos add constraint halos_level_check check(level between 1 and 11);
 create table if not exists tagbible_ach.events(id uuid primary key default gen_random_uuid(),event_key text unique not null,kind text not null,user_id uuid references auth.users(id) on delete cascade,group_id uuid references public.eyebible_groups(id),created_at timestamptz not null default clock_timestamp(),data jsonb not null default '{}');
 create table if not exists tagbible_ach.notifications(event_id uuid references tagbible_ach.events(id) on delete cascade,user_id uuid references auth.users(id) on delete cascade,popup_shown_at timestamptz,popup_ack_at timestamptz,read_at timestamptz,primary key(event_id,user_id));
 alter table tagbible_ach.notifications add column if not exists claim_token text;

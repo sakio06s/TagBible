@@ -46,16 +46,17 @@ insert into tagbible_ach.config(id,definition) values
 ('group_weekly_20','{"id":"group_weekly_20","name":"成長之路","threshold":20,"motif":"wreath","verse":"以賽亞書 40:31","kind":"groupWeekly","condition":"小組累積 20 個正式達標週次","public":true}'::jsonb),
 ('group_weekly_30','{"id":"group_weekly_30","name":"恩典相伴","threshold":30,"motif":"dove","verse":"希伯來書 4:16","kind":"groupWeekly","condition":"小組累積 30 個正式達標週次","public":true}'::jsonb),
 ('group_weekly_52','{"id":"group_weekly_52","name":"滿年同行","threshold":52,"motif":"crown","verse":"雅各書 1:12","kind":"groupWeekly","condition":"小組累積 52 個正式達標週次","public":true}'::jsonb),
-('halo_1','{"level":1,"days":3,"color":"#23b950","accent":"#78ef73","family":"green","weight":2,"glow":6,"id":"halo_1","kind":"halo"}'::jsonb),
-('halo_2','{"level":2,"days":6,"color":"#09e54e","accent":"#b7ff67","family":"green","weight":2,"glow":8,"id":"halo_2","kind":"halo"}'::jsonb),
-('halo_3','{"level":3,"days":9,"color":"#e9b900","accent":"#ffe84e","family":"yellow","weight":2,"glow":10,"id":"halo_3","kind":"halo"}'::jsonb),
-('halo_4','{"level":4,"days":12,"color":"#ffd100","accent":"#fff6a1","family":"yellow","weight":2,"glow":12,"id":"halo_4","kind":"halo"}'::jsonb),
-('halo_5','{"level":5,"days":15,"color":"#168bff","accent":"#7cd4ff","family":"blue","weight":2,"glow":14,"id":"halo_5","kind":"halo"}'::jsonb),
-('halo_6','{"level":6,"days":18,"color":"#2968ff","accent":"#a0e9ff","family":"blue","weight":2,"glow":16,"id":"halo_6","kind":"halo"}'::jsonb),
-('halo_7','{"level":7,"days":21,"color":"#11d57b","accent":"#a54dff","family":"greenpurple","weight":2,"glow":18,"id":"halo_7","kind":"halo"}'::jsonb),
-('halo_8','{"level":8,"days":24,"color":"#ff2d91","accent":"#00bee8","family":"pinkcyan","weight":2,"glow":20,"id":"halo_8","kind":"halo"}'::jsonb),
-('halo_9','{"level":9,"days":27,"color":"#9650ff","accent":"#ff51bf","family":"violetpink","weight":2,"glow":22,"id":"halo_9","kind":"halo"}'::jsonb),
-('halo_10','{"level":10,"days":30,"color":"#c28a31","accent":"#fff5ce","family":"gold","weight":2,"glow":24,"id":"halo_10","kind":"halo"}'::jsonb),
+('halo_1','{"level":1,"days":3,"color":"#23b950","accent":"#78ef73","family":"green","weight":2,"glow":6,"rings":1,"stars":0,"id":"halo_1","kind":"halo"}'::jsonb),
+('halo_2','{"level":2,"days":6,"color":"#09e54e","accent":"#b7ff67","family":"green","weight":2,"glow":8,"rings":2,"stars":0,"id":"halo_2","kind":"halo"}'::jsonb),
+('halo_3','{"level":3,"days":9,"color":"#e9b900","accent":"#ffe84e","family":"yellow","weight":2,"glow":10,"rings":1,"stars":0,"id":"halo_3","kind":"halo"}'::jsonb),
+('halo_4','{"level":4,"days":12,"color":"#ffd100","accent":"#fff6a1","family":"yellow","weight":2,"glow":12,"rings":2,"stars":0,"id":"halo_4","kind":"halo"}'::jsonb),
+('halo_5','{"level":5,"days":15,"color":"#168bff","accent":"#7cd4ff","family":"blue","weight":2,"glow":14,"rings":1,"stars":0,"id":"halo_5","kind":"halo"}'::jsonb),
+('halo_6','{"level":6,"days":18,"color":"#2968ff","accent":"#a0e9ff","family":"blue","weight":2,"glow":16,"rings":2,"stars":0,"id":"halo_6","kind":"halo"}'::jsonb),
+('halo_7','{"level":7,"days":21,"color":"#11d57b","accent":"#a54dff","family":"greenpurple","weight":2,"glow":18,"rings":1,"stars":0,"id":"halo_7","kind":"halo"}'::jsonb),
+('halo_8','{"level":8,"days":24,"color":"#11d57b","accent":"#a54dff","family":"greenpurple","weight":2,"glow":20,"rings":2,"stars":1,"id":"halo_8","kind":"halo"}'::jsonb),
+('halo_9','{"level":9,"days":27,"color":"#ff2d91","accent":"#00bee8","family":"pinkcyan","weight":2,"glow":22,"rings":1,"stars":1,"id":"halo_9","kind":"halo"}'::jsonb),
+('halo_10','{"level":10,"days":30,"color":"#ff2d91","accent":"#00bee8","family":"pinkcyan","weight":2,"glow":24,"rings":2,"stars":2,"id":"halo_10","kind":"halo"}'::jsonb),
+('halo_11','{"level":11,"days":33,"color":"#c28a31","accent":"#fff5ce","family":"gold","weight":2,"glow":26,"rings":3,"stars":3,"id":"halo_11","kind":"halo"}'::jsonb),
 ('_rules','{"id":"_rules","weeklyMultiplier":3}'::jsonb)
 on conflict(id) do update set definition=excluded.definition;
 create table if not exists tagbible_ach.readings(user_id uuid references auth.users(id) on delete cascade,day date,personal boolean not null default false,shared boolean not null default false,first_at timestamptz not null default clock_timestamp(),historical boolean not null default false,primary key(user_id,day));
@@ -73,7 +74,9 @@ create table if not exists tagbible_ach.personal_awards(user_id uuid references 
 -- Private, per-user backup and one-time eligibility boundary for revised badge rules.
 create table if not exists tagbible_ach.rule_resets(user_id uuid references auth.users(id) on delete cascade,achievement_id text references tagbible_ach.config(id),rule_version text,reset_at timestamptz not null,reading_cutoff date,award jsonb not null,post_reset_days date[] not null default '{}',events jsonb not null default '[]',notifications jsonb not null default '[]',primary key(user_id,achievement_id,rule_version));
 create table if not exists tagbible_ach.group_awards(group_id uuid references public.eyebible_groups(id),achievement_id text references tagbible_ach.config(id),unlocked_at timestamptz not null,metadata jsonb not null default '{}',primary key(group_id,achievement_id));
-create table if not exists tagbible_ach.halos(user_id uuid references auth.users(id) on delete cascade,level integer check(level between 1 and 10),first_at timestamptz not null,primary key(user_id,level));
+create table if not exists tagbible_ach.halos(user_id uuid references auth.users(id) on delete cascade,level integer check(level between 1 and 11),first_at timestamptz not null,primary key(user_id,level));
+alter table tagbible_ach.halos drop constraint if exists halos_level_check;
+alter table tagbible_ach.halos add constraint halos_level_check check(level between 1 and 11);
 create table if not exists tagbible_ach.events(id uuid primary key default gen_random_uuid(),event_key text unique not null,kind text not null,user_id uuid references auth.users(id) on delete cascade,group_id uuid references public.eyebible_groups(id),created_at timestamptz not null default clock_timestamp(),data jsonb not null default '{}');
 create table if not exists tagbible_ach.notifications(event_id uuid references tagbible_ach.events(id) on delete cascade,user_id uuid references auth.users(id) on delete cascade,popup_shown_at timestamptz,popup_ack_at timestamptz,read_at timestamptz,primary key(event_id,user_id));
 alter table tagbible_ach.notifications add column if not exists claim_token text;

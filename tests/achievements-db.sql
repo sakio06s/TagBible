@@ -38,7 +38,7 @@ set local request.jwt.claim.sub='00000000-0000-0000-0000-000000000001';
 do $$declare r jsonb;eid text;claim jsonb;begin
  r:=public.achievement_action('peer','{"userId":"00000000-0000-0000-0000-000000000002"}');
  if r::text like '%restart_3%' or r ? 'stats' or r ? 'dates' then raise exception 'private peer data exposed';end if;
- if r->'halo'->>'level'<>'10' then raise exception 'peer current halo wrong';end if;
+ if r->'halo'->>'level'<>'11' then raise exception 'peer current halo wrong';end if;
  r:=public.achievement_action();eid:=r->'notifications'->0->>'id';
  claim:=public.achievement_action('claim',jsonb_build_object('ids',jsonb_build_array(eid)));
  if jsonb_array_length(claim->'claimed')<>1 then raise exception 'claim not accepted';end if;
