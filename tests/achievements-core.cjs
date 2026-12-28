@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),core=require('../achievements/core'),cfg=core.config,icons=require('../achievements/icons');
 const today='2026-12-07',n=core.day(today),run=k=>Array.from({length:k},(_,i)=>core.date(n-i));
-for(const d of [0,2,3,5,6,8,9,11,12,14,15,17,18,20,21,23,24,26,27,29,30,31,365])assert.equal(core.stats(run(d),today).level,Math.min(10,Math.floor(d/3)),'level '+d);
+for(const d of [0,2,3,5,6,8,9,11,12,14,15,17,18,20,21,23,24,26,27,29,30,31,32,33,34,365])assert.equal(core.stats(run(d),today).level,Math.min(11,Math.floor(d/3)),'level '+d);
 assert.equal(core.stats(run(400),today).total,400);assert.equal(core.stats(run(400),today).next,null);
 for(const gap of [1,2,3])assert.equal(core.stats(run(15).map(d=>core.date(core.day(d)-gap)),today).level,5,'grace day '+gap);
 assert.equal(core.stats(run(15).map(d=>core.date(core.day(d)-4)),today).level,0,'oldest repairable date elapsed');

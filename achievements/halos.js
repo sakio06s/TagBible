@@ -5,7 +5,7 @@ function star(x,y,s,color){return `<path d="M${x} ${y-s} Q${x+s*.18} ${y-s*.18} 
 function svg(h,size=39){
 
 
- const gold=h.level===10,D=size+(gold?10:6),C=D/2,O=D/2,id='latest-'+serial++,double=h.level===8;
+ const gold=h.family==='gold',D=size+(gold?10:6),C=D/2,O=D/2,id='latest-'+serial++,double=h.rings===2;
  const circle=(r,w,stroke)=>`<circle cx="${C}" cy="${C}" r="${r}" stroke-width="${w}" stroke="${stroke}" fill="none"/>`;
  let defs='',drawing='';
  if(gold){
@@ -13,13 +13,13 @@ function svg(h,size=39){
   // Total radial span: 2.2 + .35 + .95 + .35 + 1.15 = 5px.
   drawing=circle(O-3.9,2.2,`url(#${id}-inner)`)+circle(O-1.975,.95,`url(#${id}-middle)`)+circle(O-.575,1.15,`url(#${id}-outer)`);
  }else if(h.level<7){
-  const double=[2,4,6].includes(h.level);
+  const double=h.rings===2;
   drawing=double?circle(O-.4,.8,h.accent)+circle(O-2.1,1.8,h.color):circle(O-1,2,h.color);
  }else{  defs=`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${h.color}"/><stop offset=".4" stop-color="${h.color}"/><stop offset=".6" stop-color="${h.accent}"/><stop offset="1" stop-color="${h.accent}"/></linearGradient>`;
   drawing=double?circle(O-.4,.8,`url(#${id})`)+circle(O-2.1,1.8,`url(#${id})`):circle(O-1,2,`url(#${id})`);
  }
- const angles=h.level===8?[-45]:h.level===9?[-45,135]:gold?[-45,75,195]:[];
- for(const angle of angles){const t=angle*Math.PI/180,r=O,s=gold?4.1:h.level===9?3.8:3.5,x=C+r*Math.cos(t),y=C+r*Math.sin(t),edge=gold?'#945b16':h.level===8?'#d51b7c':'#a32bd1';drawing+=star(x,y,s,gold?'#fff7d6':'#fff').replace('/>',` class="bright-star" style="--spark-color:${h.accent}" stroke="${edge}" stroke-width=".65" paint-order="stroke fill"/>`)}
+ const angles=h.stars===3?[-45,75,195]:h.stars===2?[-45,135]:h.stars===1?[-45]:[];
+ for(const angle of angles){const t=angle*Math.PI/180,r=O,s=gold?4.1:h.stars===2?3.8:3.5,x=C+r*Math.cos(t),y=C+r*Math.sin(t),edge=gold?'#945b16':h.family==='pinkcyan'?'#d51b7c':'#7038b2';drawing+=star(x,y,s,gold?'#fff7d6':'#fff').replace('/>',` class="bright-star" style="--spark-color:${h.accent}" stroke="${edge}" stroke-width=".65" paint-order="stroke fill"/>`)}
  const inset=gold?5:3;
  return `<svg class="ach-ring" viewBox="0 0 ${D} ${D}" width="${D}" height="${D}" style="top:-${inset}px;left:-${inset}px" aria-hidden="true" focusable="false"><defs>${defs}</defs>${drawing}</svg>`;
 }
@@ -34,7 +34,7 @@ function paint(node){
  if(node.dataset.achRing!==key||!node.querySelector(':scope > .ach-ring')){
   node.querySelector(':scope > .ach-ring')?.remove();node.insertAdjacentHTML('beforeend',svg(h,size));node.dataset.achRing=key;
  }
- node.style.setProperty('--ach-inset',h.level===10?'-5px':'-3px');
+ node.style.setProperty('--ach-inset',h.family==='gold'?'-5px':'-3px');
  // Small header/feed avatars and settings never receive the diffuse aura.
  const aura=!!node.closest('#members')||(!node.closest('#profile,#feed,#groupHistory,.head')&&size>=46);
  node.classList.toggle('ach-aura',aura);
