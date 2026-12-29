@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-30",
+  "reference": "彌迦書7:7-13",
+  "title": "今日經文",
+  "verses": [
+    {
+      "id": "MIC.7.7",
+      "book": "彌迦書",
+      "chapter": 7,
+      "verse": 7,
+      "reference": "彌迦書 7:7",
+      "text": "至於我，我要仰望耶和華，要等候那救我的神；我的神必應允我。"
+    },
+    {
+      "id": "MIC.7.8",
+      "book": "彌迦書",
+      "chapter": 7,
+      "verse": 8,
+      "reference": "彌迦書 7:8",
+      "text": "我的仇敵啊，不要向我誇耀。我雖跌倒，卻要起來；我雖坐在黑暗裏，耶和華卻作我的光。"
+    },
+    {
+      "id": "MIC.7.9",
+      "book": "彌迦書",
+      "chapter": 7,
+      "verse": 9,
+      "reference": "彌迦書 7:9",
+      "text": "我要忍受耶和華的惱怒；因我得罪了他，直等他為我辨屈，為我伸冤。他必領我到光明中；我必得見他的公義。"
+    },
+    {
+      "id": "MIC.7.10",
+      "book": "彌迦書",
+      "chapter": 7,
+      "verse": 10,
+      "reference": "彌迦書 7:10",
+      "text": "那時我的仇敵，就是曾對我說「耶和華你神在那裏」的，他一看見這事就被羞愧遮蓋。我必親眼見他遭報；他必被踐踏，如同街上的泥土。"
+    },
+    {
+      "id": "MIC.7.11",
+      "book": "彌迦書",
+      "chapter": 7,
+      "verse": 11,
+      "reference": "彌迦書 7:11",
+      "text": "以色列啊，日子必到，你的牆垣必重修；到那日，你的境界必開展〔或作：命令必傳到遠方〕。"
+    },
+    {
+      "id": "MIC.7.12",
+      "book": "彌迦書",
+      "chapter": 7,
+      "verse": 12,
+      "reference": "彌迦書 7:12",
+      "text": "當那日，人必從亞述，從埃及的城邑，從埃及到大河，從這海到那海，從這山到那山，都歸到你這裏。"
+    },
+    {
+      "id": "MIC.7.13",
+      "book": "彌迦書",
+      "chapter": 7,
+      "verse": 13,
+      "reference": "彌迦書 7:13",
+      "text": "然而，這地因居民的緣故，又因他們行事的結果，必然荒涼。"
+    }
+  ],
+  "planSource": "https://www.duranno.tw/livinglife/index.php/daily",
+  "translation": "和合本（繁體、公版）",
+  "textSource": "https://raw.githubusercontent.com/seven1m/open-bibles/df3d5958933e0e1a62495fe95527b5949bb04a9f/chi-cuv.usfx.xml",
+  "licenseSource": "https://github.com/seven1m/open-bibles/blob/master/README.md"
+}
